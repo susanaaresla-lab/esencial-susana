@@ -15,6 +15,7 @@ import ListaEsperaActivatePage from './pages/ListaEsperaActivatePage';
 import ActivateListaEsperaPage from './pages/ActivateListaEsperaPage';
 import GraciasListaEsperaActivatePage from './pages/GraciasListaEsperaActivatePage';
 import ClaseActivatePage from './pages/ClaseActivatePage';
+import HistoriaMamenPage from './pages/HistoriaMamenPage';
 import ActivateVentaPage from './pages/ActivateVentaPage';
 import MasterclassSeptiembrePage from './pages/MasterclassSeptiembrePage';
 import GraciasMasterclassPage from './pages/GraciasMasterclassPage';
@@ -36,7 +37,7 @@ function AppContent() {
     document.body.style.overflow = selectedVideo ? 'hidden' : '';
   }, [selectedVideo]);
 
-  const noHeaderFooter = ['/masterclass', '/masterclass-recuperacion', '/gracias-masterclass', '/gracias-lista-espera', '/gracias-avanza', '/lista-espera-activate', '/acceso-prioritario', '/gracias-lista-espera-activate', '/venta-activate', '/clase-gratis'].includes(location.pathname);
+  const noHeaderFooter = ['/masterclass', '/masterclass-recuperacion', '/gracias-masterclass', '/gracias-lista-espera', '/gracias-avanza', '/lista-espera-activate', '/acceso-prioritario', '/historia-mamen', '/gracias-lista-espera-activate', '/venta-activate', '/clase-gratis'].includes(location.pathname);
 
   const currentPage = location.pathname === '/programa-4-semanas' ? 'programa'
     : location.pathname === '/confirmacion' ? 'confirmacion'
@@ -64,6 +65,7 @@ function AppContent() {
           <Route path="/programa-avanza" element={<ListaEsperaAvanzaPage />} />
           <Route path="/gracias-masterclass" element={<GraciasMasterclassPage />} />
           <Route path="/gracias-lista-espera" element={<GraciasListaEsperaPage />} />
+          <Route path="/historia-mamen" element={<HistoriaMamenPage />} />
           <Route path="/clase-gratis" element={<ClaseActivatePage />} />
           <Route path="/gracias-lista-espera-activate" element={<GraciasListaEsperaActivatePage />} />
           <Route path="/gracias-avanza" element={<GraciasAvanzaPage />} />
