@@ -75,7 +75,7 @@ export default function HistoriaMamenPage() {
             Mamen quería recuperar su cuerpo cuanto antes y empezó a hacer cualquier tipo de ejercicio. El resultado: <strong>un hematoma</strong>. No fue culpa suya. Nadie le había explicado que, después de una cesárea o un parto, no vale cualquier ejercicio.
           </p>
           <p style={{ ...serif, fontSize: '1.8rem', lineHeight: 1.25, fontWeight: 600 }}>Hacer más no es mejor. Hacer lo correcto, sí.</p>
-          <p style={{ maxWidth: '34em', color: 'rgba(26,26,26,0.78)' }}>Mamen volvió a empezar, esta vez con el ejercicio correcto. Mira cómo ha mejorado su abdomen.</p>
+          <p style={{ maxWidth: '34em', color: 'rgba(26,26,26,0.78)' }}>Mamen volvió a empezar, esta vez con el ejercicio correcto.</p>
         </div>
       </section>
 
