@@ -36,6 +36,13 @@ export default function Header() {
     window.scrollTo(0, 0);
   };
 
+  const goVenta = (e) => {
+    e.preventDefault();
+    navigate('/acceso-prioritario');
+    setMenuOpen(false);
+    window.scrollTo(0, 0);
+  };
+
   const scrollTo = (e, id) => {
     e.preventDefault();
     setMenuOpen(false);
@@ -61,6 +68,7 @@ export default function Header() {
           <a href="/" onClick={goHome}>Inicio</a>
           <a href="/masterclass-recuperacion" onClick={goMasterclass} style={{ color: currentPage === '/masterclass-recuperacion' ? 'var(--coral)' : '' }}>Masterclass</a>
           <a href="/lista-espera-activate" onClick={goOferta} style={{ color: currentPage === '/lista-espera-activate' ? 'var(--coral)' : '', fontWeight: 700 }}>Comienza con Actívate</a>
+          <a href="/acceso-prioritario" onClick={goVenta} style={{ color: 'var(--coral)', fontWeight: 700 }}>Acceso prioritario</a>
           <a href="#quien-soy" onClick={(e) => scrollTo(e, 'quien-soy')}>Sobre mí</a>
         </nav>
 
@@ -75,6 +83,7 @@ export default function Header() {
           <a href="/" onClick={goHome}>Inicio</a>
           <a href="/masterclass-recuperacion" onClick={goMasterclass} style={{ color: currentPage === '/masterclass-recuperacion' ? 'var(--coral)' : '' }}>Masterclass</a>
           <a href="/lista-espera-activate" onClick={goOferta} style={{ color: currentPage === '/lista-espera-activate' ? 'var(--coral)' : '', fontWeight: 700 }}>Comienza con Actívate</a>
+          <a href="/acceso-prioritario" onClick={goVenta} style={{ color: 'var(--coral)', fontWeight: 700 }}>Acceso prioritario</a>
           <a href="#quien-soy" onClick={(e) => scrollTo(e, 'quien-soy')}>Sobre mí</a>
         </div>
       )}
