@@ -13,6 +13,9 @@ const CORAL = '#E8735A';
 
 const serif = { fontFamily: 'var(--serif)' };
 
+const BARRA_TEXTO = 'Edición de enero · Máximo 10 plazas · Empieza el 11 de enero';
+const BARRA = { background: INK, color: '#fff', textAlign: 'center', padding: '0.75rem 1.25rem', fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase' };
+
 function EOForm({ instanceId = 'default' }) {
   const containerId = `eo-form-container-avanza-${instanceId}`;
   useEffect(() => {
@@ -109,7 +112,7 @@ export default function ListaEsperaAvanzaPage() {
   };
 
   return (
-    <div style={{ paddingTop: 80, background: BG, color: INK, fontFamily: 'var(--sans)' }}>
+    <div style={{ paddingTop: 64, background: BG, color: INK, fontFamily: 'var(--sans)' }}>
       <Helmet>
         <title>Avanza · Lista de espera | Esencial Susana Ares</title>
         <meta name="description" content="Avanza: el programa de 3 meses para mamás que ya completaron Actívate. Edición de enero con un máximo de 10 plazas. Empieza el 11 de enero. Apúntate a la lista y te aviso la primera." />
@@ -122,10 +125,9 @@ export default function ListaEsperaAvanzaPage() {
         <meta name="twitter:image" content="https://esencialsusanaares.com/images/susana-og-new.jpg" />
       </Helmet>
 
-      {/* ── Barra superior ── */}
-      <div style={{ position: 'sticky', top: 64, zIndex: 90, background: INK, color: '#fff', textAlign: 'center', padding: '0.75rem 1.25rem', fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-        Edición de enero · Máximo 10 plazas · Empieza el 11 de enero
-      </div>
+      {/* ── Barra superior (fija): una copia invisible reserva el sitio y otra se queda fija ── */}
+      <div aria-hidden="true" style={{ visibility: 'hidden', ...BARRA }}>{BARRA_TEXTO}</div>
+      <div style={{ position: 'fixed', top: 64, left: 0, right: 0, zIndex: 90, ...BARRA }}>{BARRA_TEXTO}</div>
 
       {/* ── Portada ── */}
       <section style={{ maxWidth: 1240, margin: '0 auto', padding: '2.5rem 1.5rem 4rem' }}>
