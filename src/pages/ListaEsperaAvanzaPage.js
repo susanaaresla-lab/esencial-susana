@@ -33,10 +33,22 @@ function EOForm({ instanceId = 'default' }) {
 }
 
 const PROBLEMAS = [
-  ['01', 'Quieres subir la intensidad sin miedo', 'Sin saber si tu abdomen y tu suelo pélvico están preparados para el impacto.'],
-  ['02', 'No quieres repetir lo mismo', 'Todo el contenido de Avanza es nuevo y diferente a Actívate, pensado para que sigas progresando.'],
-  ['03', 'Hay cosas que el cuerpo no sana solo', 'La culpa, la frustración, lo que tu parto o tu cesárea dejó dentro. Aquí también lo trabajamos.'],
-  ['04', 'Sola cuesta mantener la constancia', 'En Avanza no lo haces sola: te acompaño durante los 3 meses junto a otras mamás como tú.'],
+  ['01', 'Tu base ya está construida', 'Actívate te dio los cimientos. Ahora toca seguir trabajando tu abdomen: fortalecerlo, seguir reduciendo y mantener un abdomen profundo fuerte.'],
+  ['02', 'Subimos la intensidad', 'Activamos tu abdomen con ejercicios sin impacto y también con impacto, de forma progresiva y segura.'],
+  ['03', 'La novedad: ejercicios con impacto', 'Te los voy enseñando poco a poco, para que los hagas con control y sin miedo.'],
+  ['04', 'Y al final, fuerza', 'Al final del programa trabajamos fuerza para seguir construyendo músculo y que tu transformación sea aún mayor.'],
+];
+
+const PLAZAS = [
+  ['10', 'plazas máximo por edición'],
+  ['3', 'ediciones al año'],
+  ['Enero', 'esta es la edición'],
+];
+
+const INCLUYE = [
+  ['36', 'entrenamientos', '3 rutinas a la semana durante 3 meses.'],
+  ['12', 'domingos de mente', 'Cada domingo, un vídeo de trabajo de mente.'],
+  ['3', 'bonus', 'Forman parte del camino. Te los cuento con detalle en la lista.'],
 ];
 
 const MESES = [
@@ -64,7 +76,8 @@ const NO_ES = [
 ];
 
 const FAQS = [
-  { q: '¿Cuándo abre Avanza?', a: 'Del 25 al 30 de enero. Si estás en la lista, te aviso la primera.' },
+  { q: '¿Cuándo abre Avanza?', a: 'Del 25 al 30 de enero, la primera edición del año. Si estás en la lista, te aviso la primera.' },
+  { q: '¿Cuántas plazas hay?', a: 'Máximo 10 plazas en cada edición, y hay 3 ediciones al año. Esta es la edición de enero.' },
   { q: '¿Necesito haber hecho Actívate?', a: 'Sí. Avanza parte de la base que construyes en Actívate.' },
   { q: '¿En qué se diferencia de Actívate?', a: 'Todo el contenido es nuevo: más intensidad, impacto progresivo y un trabajo de mente semanal durante 3 meses.' },
   { q: '¿Podré pagarlo a plazos?', a: 'Sí. Podrás pagarlo de una vez o financiarlo en 3 cuotas, desde 179 € al mes. Te doy todos los detalles en cuanto abra.' },
@@ -99,7 +112,7 @@ export default function ListaEsperaAvanzaPage() {
     <div style={{ paddingTop: 80, background: BG, color: INK, fontFamily: 'var(--sans)' }}>
       <Helmet>
         <title>Avanza · Lista de espera | Esencial Susana Ares</title>
-        <meta name="description" content="Avanza: el programa de 3 meses para mamás que ya completaron Actívate. Abre solo del 25 al 30 de enero. Apúntate a la lista y te aviso la primera." />
+        <meta name="description" content="Avanza: el programa de 3 meses para mamás que ya completaron Actívate. Edición de enero con un máximo de 10 plazas. Abre solo del 25 al 30 de enero. Apúntate a la lista y te aviso la primera." />
         <meta property="og:title" content="Avanza · Lista de espera" />
         <meta property="og:description" content="Reconectar fue el inicio. Ahora toca transformarte. Programa de 3 meses, continuación de Actívate." />
         <meta property="og:image" content="https://esencialsusanaares.com/images/susana-og-new.jpg" />
@@ -111,19 +124,27 @@ export default function ListaEsperaAvanzaPage() {
 
       {/* ── Barra superior ── */}
       <div style={{ background: INK, color: '#fff', textAlign: 'center', padding: '0.75rem 1.25rem', fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-        Próxima edición · Abre solo del 25 al 30 de enero
+        Edición de enero · Máximo 10 plazas · Abre solo del 25 al 30 de enero
       </div>
 
       {/* ── Portada ── */}
-      <section style={{ maxWidth: 1120, margin: '0 auto', padding: '2.5rem 1.5rem 4rem' }}>
+      <section style={{ maxWidth: 1240, margin: '0 auto', padding: '2.5rem 1.5rem 4rem' }}>
         <button className="btn-back" style={{ marginBottom: '2rem' }} onClick={() => { navigate('/'); window.scrollTo(0, 0); }}>
           <ArrowLeft size={15} /> Volver al inicio
         </button>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3.5rem', alignItems: 'center' }}>
-          <div style={{ flex: '999 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '3rem', alignItems: 'center' }}>
+          <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
             <span style={{ alignSelf: 'flex-start', background: INK, color: '#fff', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.12em', padding: '0.5rem 0.9rem', borderRadius: 999, textTransform: 'uppercase' }}>✦ El siguiente paso después de Actívate</span>
             <h1 style={{ ...serif, margin: 0, fontWeight: 400, fontSize: 'clamp(2.6rem, 6.5vw, 4rem)', lineHeight: 1.05 }}>Reconectar fue el inicio. Ahora toca transformarte.</h1>
             <p style={{ margin: 0, fontSize: 'clamp(1.05rem, 2vw, 1.25rem)', lineHeight: 1.5, color: '#333' }}>Avanza es mi programa de 3 meses para mamás que ya tienen la base y quieren más: más fuerza, más intensidad y más confianza en sí mismas. Las puertas abren solo 6 días.</p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.6rem' }}>
+              {PLAZAS.map(([n, t]) => (
+                <div key={t} style={{ background: INK, color: '#fff', borderRadius: 14, padding: '0.8rem 0.8rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                  <span style={{ ...serif, fontWeight: 700, fontSize: 'clamp(1.5rem, 5vw, 2.1rem)', lineHeight: 1, color: CORAL }}>{n}</span>
+                  <span style={{ fontSize: '0.8rem', lineHeight: 1.3 }}>{t}</span>
+                </div>
+              ))}
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', background: SAND, borderRadius: 12, padding: '1.5rem' }}>
               <b style={{ fontSize: '1rem' }}>Déjame tu email y te aviso antes que a nadie</b>
               <EOForm instanceId="hero" />
@@ -134,7 +155,7 @@ export default function ListaEsperaAvanzaPage() {
               <span style={{ fontSize: '1rem', color: '#444' }}>Podrás financiarlo en 3 cuotas. Te doy todos los detalles al abrir.</span>
             </div>
           </div>
-          <div style={{ flex: '1 1 340px', minWidth: 0, aspectRatio: '4 / 5', borderRadius: 28, overflow: 'hidden', background: '#EAE3DA' }}>
+          <div style={{ minWidth: 0, width: '100%', maxWidth: 600, justifySelf: 'center', aspectRatio: '4 / 5', borderRadius: 28, overflow: 'hidden', background: '#EAE3DA' }}>
             <img src="/images/susana-ejercicio.JPG" alt="Susana Ares entrenando — Avanza" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }} />
           </div>
         </div>
@@ -171,6 +192,26 @@ export default function ListaEsperaAvanzaPage() {
               <p style={{ margin: 0, fontSize: '1rem', lineHeight: 1.55, color: '#444' }}>{d}</p>
             </div>
           ))}
+        </div>
+        <p style={{ ...serif, margin: 0, fontWeight: 600, fontSize: 'clamp(1.6rem, 3.5vw, 2.1rem)', lineHeight: 1.25, color: CORAL, maxWidth: 820 }}>Actívate fue el comienzo de tu transformación. Después de Avanza vas a notar muchísimo más los cambios.</p>
+      </section>
+
+      {/* ── Qué incluye ── */}
+      <section style={{ background: INK, color: '#fff' }}>
+        <div style={{ maxWidth: 1120, margin: '0 auto', padding: '5rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+          <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '0.75rem', alignItems: 'center' }}>
+            <span style={eyebrow()}>Qué incluye Avanza</span>
+            <h2 style={h2({ color: '#fff' })}>Todo lo que vas a tener en 3 meses.</h2>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+            {INCLUYE.map(([n, t, d]) => (
+              <div key={t} style={{ border: '1.5px solid #444', borderRadius: 22, padding: '2rem 1.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '0.4rem', alignItems: 'center' }}>
+                <span style={{ ...serif, fontWeight: 700, fontSize: 'clamp(4rem, 9vw, 5.5rem)', lineHeight: 1, color: CORAL }}>{n}</span>
+                <span style={{ fontSize: '1.2rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>{t}</span>
+                <span style={{ fontSize: '1rem', lineHeight: 1.5, color: '#ccc' }}>{d}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -260,7 +301,7 @@ export default function ListaEsperaAvanzaPage() {
       <section id="apuntate" style={{ background: INK, color: '#fff' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', padding: '6rem 1.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '1.4rem', alignItems: 'center' }}>
           <h2 style={h2({ fontSize: 'clamp(2.2rem, 5vw, 3rem)' })}>¿Lista para el siguiente nivel?</h2>
-          <p style={{ margin: 0, fontSize: '1.15rem', color: '#ccc' }}>Apúntate y te cuento todo sobre Avanza antes de que abra. Desde 179 € al mes, en 3 cuotas.</p>
+          <p style={{ margin: 0, fontSize: '1.15rem', color: '#ccc' }}>Solo hay 10 plazas en la edición de enero. Apúntate y te cuento todo sobre Avanza antes de que abra. Desde 179 € al mes, en 3 cuotas.</p>
           <EOForm instanceId="bottom" />
           <span style={{ fontSize: '0.88rem', color: '#bbb' }}>Sin spam. Puedes darte de baja cuando quieras.</span>
         </div>
