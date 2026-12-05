@@ -123,7 +123,7 @@ export default function ListaEsperaAvanzaPage() {
       </Helmet>
 
       {/* ── Barra superior ── */}
-      <div style={{ background: INK, color: '#fff', textAlign: 'center', padding: '0.75rem 1.25rem', fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+      <div style={{ position: 'sticky', top: 64, zIndex: 90, background: INK, color: '#fff', textAlign: 'center', padding: '0.75rem 1.25rem', fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
         Edición de enero · Máximo 10 plazas · Empieza el 11 de enero
       </div>
 
