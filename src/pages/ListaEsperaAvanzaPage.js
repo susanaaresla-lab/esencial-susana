@@ -58,7 +58,7 @@ const MESES = [
 ];
 
 const VENTAJAS = [
-  ['Te enteras la primera', 'Recibes el aviso de apertura antes que nadie. Las puertas solo están abiertas 6 días.'],
+  ['Te enteras la primera', 'Recibes el aviso de apertura antes que nadie. Solo hay 10 plazas y la edición de enero empieza el 11 de enero.'],
   ['Ves Avanza por dentro', 'Te enseño las rutinas, el calendario y cómo trabajamos la mente antes de que abra.'],
 ];
 
@@ -76,7 +76,7 @@ const NO_ES = [
 ];
 
 const FAQS = [
-  { q: '¿Cuándo abre Avanza?', a: 'Del 25 al 30 de enero, la primera edición del año. Si estás en la lista, te aviso la primera.' },
+  { q: '¿Cuándo empieza Avanza?', a: 'La edición de enero, la primera del año, empieza el 11 de enero para todas las mamás. Si estás en la lista, te aviso la primera.' },
   { q: '¿Cuántas plazas hay?', a: 'Máximo 10 plazas en cada edición, y hay 3 ediciones al año. Esta es la edición de enero.' },
   { q: '¿Necesito haber hecho Actívate?', a: 'Sí. Avanza parte de la base que construyes en Actívate.' },
   { q: '¿En qué se diferencia de Actívate?', a: 'Todo el contenido es nuevo: más intensidad, impacto progresivo y un trabajo de mente semanal durante 3 meses.' },
@@ -112,7 +112,7 @@ export default function ListaEsperaAvanzaPage() {
     <div style={{ paddingTop: 80, background: BG, color: INK, fontFamily: 'var(--sans)' }}>
       <Helmet>
         <title>Avanza · Lista de espera | Esencial Susana Ares</title>
-        <meta name="description" content="Avanza: el programa de 3 meses para mamás que ya completaron Actívate. Edición de enero con un máximo de 10 plazas. Abre solo del 25 al 30 de enero. Apúntate a la lista y te aviso la primera." />
+        <meta name="description" content="Avanza: el programa de 3 meses para mamás que ya completaron Actívate. Edición de enero con un máximo de 10 plazas. Empieza el 11 de enero. Apúntate a la lista y te aviso la primera." />
         <meta property="og:title" content="Avanza · Lista de espera" />
         <meta property="og:description" content="Reconectar fue el inicio. Ahora toca transformarte. Programa de 3 meses, continuación de Actívate." />
         <meta property="og:image" content="https://esencialsusanaares.com/images/susana-og-new.jpg" />
@@ -124,7 +124,7 @@ export default function ListaEsperaAvanzaPage() {
 
       {/* ── Barra superior ── */}
       <div style={{ background: INK, color: '#fff', textAlign: 'center', padding: '0.75rem 1.25rem', fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-        Edición de enero · Máximo 10 plazas · Abre solo del 25 al 30 de enero
+        Edición de enero · Máximo 10 plazas · Empieza el 11 de enero
       </div>
 
       {/* ── Portada ── */}
@@ -136,7 +136,7 @@ export default function ListaEsperaAvanzaPage() {
           <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
             <span style={{ alignSelf: 'flex-start', background: INK, color: '#fff', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.12em', padding: '0.5rem 0.9rem', borderRadius: 999, textTransform: 'uppercase' }}>✦ El siguiente paso después de Actívate</span>
             <h1 style={{ ...serif, margin: 0, fontWeight: 400, fontSize: 'clamp(2.6rem, 6.5vw, 4rem)', lineHeight: 1.05 }}>Reconectar fue el inicio. Ahora toca transformarte.</h1>
-            <p style={{ margin: 0, fontSize: 'clamp(1.05rem, 2vw, 1.25rem)', lineHeight: 1.5, color: '#333' }}>Avanza es mi programa de 3 meses para mamás que ya tienen la base y quieren más: más fuerza, más intensidad y más confianza en sí mismas. Las puertas abren solo 6 días.</p>
+            <p style={{ margin: 0, fontSize: 'clamp(1.05rem, 2vw, 1.25rem)', lineHeight: 1.5, color: '#333' }}>Avanza es mi programa de 3 meses para mamás que ya tienen la base y quieren más: más fuerza, más intensidad y más confianza en sí mismas. La edición de enero empieza el 11 de enero y solo hay 10 plazas.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.6rem' }}>
               {PLAZAS.map(([n, t]) => (
                 <div key={t} style={{ background: INK, color: '#fff', borderRadius: 14, padding: '0.8rem 0.8rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
