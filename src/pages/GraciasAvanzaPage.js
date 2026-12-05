@@ -2,8 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Check, Mail } from 'lucide-react';
 
-const WHATSAPP_URL = 'https://chat.whatsapp.com/Ej4gUEAY2o3L4HV0AtcDKa';
-
 export default function GraciasAvanzaPage() {
   const navigate = useNavigate();
 
@@ -37,16 +35,6 @@ export default function GraciasAvanzaPage() {
           <p style={{ fontSize: '1.05rem', color: 'rgba(26,26,26,0.75)', lineHeight: 1.75, marginBottom: '2.5rem' }}>
             La edición de enero de Avanza empieza el 11 de enero. Serás la primera en saberlo, con acceso prioritario y precio especial. Mientras tanto, te iré contando más sobre el programa.
           </p>
-
-          {/* Grupo de WhatsApp */}
-          <div style={{ marginBottom: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
-            <p style={{ fontSize: '1rem', color: 'rgba(26,26,26,0.75)', lineHeight: 1.6 }}>
-              Para no perderte nada, entra también en el <strong>grupo de WhatsApp</strong>. Ahí te aviso de todo primero.
-            </p>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-coral" style={{ fontSize: '1rem', padding: '1rem 2.25rem', fontWeight: 700 }}>
-              Entrar al grupo de WhatsApp
-            </a>
-          </div>
 
           {/* Confirmar email */}
           <div style={{ background: 'var(--peach)', borderRadius: 8, padding: '1.5rem 2rem', marginBottom: '2rem', textAlign: 'left' }}>
