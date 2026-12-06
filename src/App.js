@@ -12,7 +12,6 @@ import ListaEsperaPage from './pages/ListaEsperaPage';
 import ActivateMasterclassPage from './pages/ActivateMasterclassPage';
 import ListaEsperaAvanzaPage from './pages/ListaEsperaAvanzaPage';
 import ListaEsperaActivatePage from './pages/ListaEsperaActivatePage';
-import ActivateListaEsperaPage from './pages/ActivateListaEsperaPage';
 import GraciasListaEsperaActivatePage from './pages/GraciasListaEsperaActivatePage';
 import ClaseActivatePage from './pages/ClaseActivatePage';
 import HistoriaMamenPage from './pages/HistoriaMamenPage';
@@ -60,7 +59,7 @@ function AppContent() {
           <Route path="/masterclass-recuperacion" element={<MasterclassSeptiembrePage />} />
           <Route path="/activate-masterclass" element={<ActivateMasterclassPage />} />
           <Route path="/lista-espera-activate" element={<ListaEsperaActivatePage />} />
-          <Route path="/acceso-prioritario" element={<ActivateListaEsperaPage />} />
+          <Route path="/acceso-prioritario" element={<Navigate to="/programa-4-semanas" replace />} />
           <Route path="/venta-activate" element={<ActivateVentaPage />} />
           <Route path="/programa-avanza" element={<ListaEsperaAvanzaPage />} />
           <Route path="/gracias-masterclass" element={<GraciasMasterclassPage />} />
