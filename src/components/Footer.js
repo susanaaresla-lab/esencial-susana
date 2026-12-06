@@ -15,10 +15,10 @@ export default function Footer() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <p style={{ fontSize: '0.7rem', color: 'rgba(26,26,26,0.4)' }}>© 2024 ESENCIAL Susana Ares. Todos los derechos reservados.</p>
+          <p style={{ fontSize: '0.7rem', color: 'rgba(26,26,26,0.4)' }}>© {new Date().getFullYear()} ESENCIAL Susana Ares. Todos los derechos reservados.</p>
           <div className="footer-legal">
-            <a href="#privacidad">Política de Privacidad</a>
-            <a href="#terminos">Términos y Condiciones</a>
+            <a href="/politica-privacidad">Política de Privacidad</a>
+            <a href="/terminos-y-condiciones">Términos y Condiciones</a>
           </div>
         </div>
       </div>

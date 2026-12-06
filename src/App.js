@@ -21,6 +21,8 @@ import GraciasMasterclassPage from './pages/GraciasMasterclassPage';
 import GraciasListaEsperaPage from './pages/GraciasListaEsperaPage';
 import GraciasAvanzaPage from './pages/GraciasAvanzaPage';
 import GraciasAvanzaCompraPage from './pages/GraciasAvanzaCompraPage';
+import PrivacidadPage from './pages/PrivacidadPage';
+import TerminosPage from './pages/TerminosPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -69,6 +71,8 @@ function AppContent() {
           <Route path="/gracias-lista-espera-activate" element={<GraciasListaEsperaActivatePage />} />
           <Route path="/gracias-avanza" element={<GraciasAvanzaPage />} />
           <Route path="/gracias-avanza-compra" element={<GraciasAvanzaCompraPage />} />
+          <Route path="/politica-privacidad" element={<PrivacidadPage />} />
+          <Route path="/terminos-y-condiciones" element={<TerminosPage />} />
         </Routes>
       </main>
 

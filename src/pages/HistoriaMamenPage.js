@@ -1,42 +1,10 @@
-import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const DEADLINE = new Date('2026-12-05T08:00:00+01:00');
 const VIDEO_ID = 'tdhKQ_rQzhQ';
 const BUY_URL = '/acceso-prioritario';
 
 const serif = { fontFamily: 'var(--serif)' };
 const eyebrow = { fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase' };
-
-function calcTimeLeft() {
-  const diff = DEADLINE - Date.now();
-  if (diff <= 0) return null;
-  return {
-    d: Math.floor(diff / 86400000),
-    h: Math.floor((diff % 86400000) / 3600000),
-    m: Math.floor((diff % 3600000) / 60000),
-    s: Math.floor((diff % 60000) / 1000),
-  };
-}
-
-function TopBar() {
-  const [t, setT] = useState(calcTimeLeft);
-  useEffect(() => {
-    const timer = setInterval(() => setT(calcTimeLeft()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-  if (!t) return null;
-  const pad = (n) => String(n).padStart(2, '0');
-  return (
-    <>
-      <div style={{ background: 'var(--black)', color: 'white', position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, padding: '0.7rem 1rem', textAlign: 'center', fontSize: '0.85rem', lineHeight: 1.4 }}>
-        Actívate a 97 € (en vez de 147 €) solo hasta el <strong>sábado 5 de diciembre a las 08:00</strong> · Quedan{' '}
-        <strong style={{ color: 'var(--coral)', fontVariantNumeric: 'tabular-nums' }}>{t.d}d : {pad(t.h)}h : {pad(t.m)}m : {pad(t.s)}s</strong>
-      </div>
-      <div style={{ height: 64 }} />
-    </>
-  );
-}
 
 const Boton = ({ children }) => (
   <a href={BUY_URL} className="btn-coral" style={{ textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, textAlign: 'center' }}>{children}</a>
@@ -52,8 +20,6 @@ export default function HistoriaMamenPage() {
         <meta name="description" content="Después de una cesárea, no vale cualquier ejercicio. Mira la historia de Mamen." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-
-      <TopBar />
 
       {/* ── Historia + vídeo ── */}
       <section style={{ background: 'white' }}>
@@ -95,7 +61,7 @@ export default function HistoriaMamenPage() {
           <div style={{ flex: '1 1 280px', minWidth: 0, background: 'white', borderRadius: 8, padding: '2rem 1.75rem', boxShadow: '0 4px 32px rgba(0,0,0,0.1)', borderTop: '4px solid var(--coral)', display: 'flex', flexDirection: 'column', gap: '0.8rem', alignSelf: 'flex-start' }}>
             <p style={{ ...eyebrow, color: 'var(--coral)' }}>Acceso prioritario</p>
             <p style={{ ...serif, fontSize: '3.2rem', lineHeight: 1, fontWeight: 600 }}>97 € <span style={{ fontSize: '1.5rem', textDecoration: 'line-through', textDecorationColor: 'var(--coral)', color: 'rgba(26,26,26,0.55)' }}>147 €</span></p>
-            <p style={{ fontSize: '0.95rem', color: 'rgba(26,26,26,0.7)' }}>Hasta el sábado 5 de diciembre a las 08:00. Programa de 4 semanas, con 12 meses de acceso a la plataforma.</p>
+            <p style={{ fontSize: '0.95rem', color: 'rgba(26,26,26,0.7)' }}>Programa de 4 semanas, con 12 meses de acceso a la plataforma.</p>
             <Boton>Quiero empezar mi recuperación</Boton>
           </div>
         </div>
@@ -105,7 +71,7 @@ export default function HistoriaMamenPage() {
       <section style={{ background: 'var(--black)', color: 'white' }}>
         <div className="container-narrow" style={{ paddingTop: '5rem', paddingBottom: '5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.4rem', textAlign: 'center' }}>
           <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.1rem, 5vw, 3.2rem)', lineHeight: 1.1, textWrap: 'balance' }}>Haz lo correcto desde el principio.</h2>
-          <p style={{ maxWidth: '34em', color: 'rgba(255,255,255,0.8)' }}>Actívate sigue a 97 € en vez de 147 € hasta el sábado 5 de diciembre a las 08:00.</p>
+          <p style={{ maxWidth: '34em', color: 'rgba(255,255,255,0.8)' }}>Actívate con acceso prioritario: 97 € en vez de 147 €.</p>
           <Boton>Quiero empezar mi recuperación</Boton>
           <p style={{ ...serif, fontStyle: 'italic', fontSize: '1.4rem', marginTop: '1rem' }}>Te espero, Susana</p>
         </div>

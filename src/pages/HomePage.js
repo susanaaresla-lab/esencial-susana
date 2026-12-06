@@ -107,7 +107,7 @@ export default function HomePage({ onVideoClick }) {
               4 semanas de vídeos on-demand. Cada semana 4 vídeos: 3 rutinas de ejercicio sin impacto + 1 vídeo para trabajar tu mente y construir tu mejor versión.
             </p>
             <p style={{ fontSize: '0.9rem', color: 'rgba(26,26,26,0.5)', maxWidth: 480, margin: '0 auto' }}>
-              Especialmente diseñado para cesárea, también para parto vaginal, perfecto si nunca has hecho ejercicio antes. Acceso durante 4 meses.
+              Especialmente diseñado para cesárea, también para parto vaginal, perfecto si nunca has hecho ejercicio antes.
             </p>
           </div>
           <div className="grid-2" style={{ marginBottom: '2.5rem' }}>
@@ -126,9 +126,6 @@ export default function HomePage({ onVideoClick }) {
             <button className="btn-coral" onClick={() => navigate('/programa-4-semanas')}>
               Ver el método completo — €147
             </button>
-            <p className="text-sm text-muted" style={{ marginTop: '0.75rem' }}>
-              Disponible del 3 al 6 de septiembre · El programa arranca el 7 de septiembre
-            </p>
           </div>
         </div>
       </section>
@@ -205,9 +202,9 @@ export default function HomePage({ onVideoClick }) {
               { name: 'MujerHoy', style: { fontFamily: 'var(--serif)', fontSize: '1.5rem', fontWeight: 600 } },
               { name: 'Telemadrid', style: { fontFamily: 'var(--sans)', fontSize: '1.15rem', fontWeight: 700, letterSpacing: '0.05em' } }
             ].map((logo, i) => (
-              <a key={i} href="https://www.elcorteingles.es/moda-mujer/ya-es-primavera-ccmoda2/" target="_blank" rel="noopener noreferrer" className="press-logo">
+              <span key={i} className="press-logo">
                 <span style={{ ...logo.style, color: 'rgba(26,26,26,0.75)' }}>{logo.name}</span>
-              </a>
+              </span>
             ))}
           </div>
         </div>
@@ -242,7 +239,6 @@ export default function HomePage({ onVideoClick }) {
           <button className="btn-white" onClick={() => navigate('/programa-4-semanas')}>
             Quiero empezar ahora
           </button>
-          <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.85rem', marginTop: '0.75rem' }}>Venta pública 3-6 septiembre · €147</p>
         </div>
       </div>
     </>

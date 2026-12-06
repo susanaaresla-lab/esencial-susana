@@ -59,7 +59,7 @@ export default function GraciasAvanzaCompraPage() {
               <div>
                 <p style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--black)', marginBottom: '0.35rem' }}>Accede ya al vídeo de bienvenida</p>
                 <p style={{ fontSize: '0.875rem', color: 'rgba(26,26,26,0.7)', lineHeight: 1.65 }}>
-                  El programa comienza el <strong style={{ color: 'var(--black)' }}>5 de octubre</strong>, pero ya puedes acceder a tu área y ver el vídeo de bienvenida. Úsalo para prepararte y llegar al inicio con todo listo.
+                  El programa comienza el <strong style={{ color: 'var(--black)' }}>11 de enero</strong>, pero ya puedes acceder a tu área y ver el vídeo de bienvenida. Úsalo para prepararte y llegar al inicio con todo listo.
                 </p>
               </div>
             </div>
@@ -67,7 +67,7 @@ export default function GraciasAvanzaCompraPage() {
           </div>
 
           <p className="t-serif-italic" style={{ fontSize: '1.2rem', color: 'rgba(26,26,26,0.7)', lineHeight: 1.65, marginBottom: '2.5rem' }}>
-            "Nos vemos el 5 de octubre. Esto va a ser transformador."
+            "Nos vemos el 11 de enero. Esto va a ser transformador."
             <span style={{ display: 'block', fontStyle: 'normal', fontWeight: 700, fontSize: '0.95rem', marginTop: '0.5rem', color: 'var(--coral)' }}>— Susana</span>
           </p>
 
