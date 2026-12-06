@@ -43,7 +43,7 @@ function FaqItem({ q, a }) {
 export default function ProgramaPage() {
   const navigate = useNavigate();
   const goBack = () => { navigate('/'); window.scrollTo(0, 0); };
-  const goComprar = () => { localStorage.setItem('activate_purchase_price', '147'); localStorage.setItem('activate_purchase_product', 'Método Esencial Madre: Actívate'); window.open('https://pay.hotmart.com/M106127773H?off=4aeiw6m5', '_blank'); };
+  const goComprar = () => { localStorage.setItem('activate_purchase_price', '147'); localStorage.setItem('activate_purchase_product', 'Método Esencial Madre: Actívate'); window.open('https://pay.hotmart.com/M106127773H?off=4aeiw6m5&checkoutMode=10&bid=1796544420589', '_blank'); };
 
   return (
     <div style={{ paddingTop: 80 }}>
@@ -221,7 +221,7 @@ export default function ProgramaPage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
             {[
-              { emoji: '💪', title: 'Rutinas 1, 2 y 3', desc: 'Ejercicios sin impacto adaptados al cuerpo de madre. De 15 a 30 minutos cada una.' },
+              { emoji: '💪', title: '3 rutinas a la semana', desc: '3 rutinas cada semana durante las 4 semanas. Ejercicios sin impacto adaptados al cuerpo de madre, de 15 a 30 minutos cada una.' },
               { emoji: '🌟', title: 'Vídeo 4 — Tu mejor versión', desc: 'Estiramientos, hábitos de recuperación o trabajo de mente para construir tu mejor versión.' },
               { emoji: '🧠', title: 'Módulo de fortaleza mental', desc: 'Vídeo de motivación + audio de creencias. Exclusivo, el diferencial único del método.' },
               { emoji: '🎬', title: 'Vídeo "Siguientes Pasos"', desc: 'Al finalizar el programa recibirás el vídeo de Siguientes Pasos para saber exactamente cómo continuar tu recuperación.' }
