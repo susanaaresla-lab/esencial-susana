@@ -1,3 +1,5 @@
+import { reabrirCookies } from './CookieBanner';
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -19,6 +21,7 @@ export default function Footer() {
           <div className="footer-legal">
             <a href="/politica-privacidad">Política de Privacidad</a>
             <a href="/terminos-y-condiciones">Términos y Condiciones</a>
+            <a href="#cookies" onClick={(e) => { e.preventDefault(); reabrirCookies(); }}>Configurar cookies</a>
           </div>
         </div>
       </div>

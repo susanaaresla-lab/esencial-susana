@@ -162,11 +162,6 @@ export default function HomePage({ onVideoClick }) {
                 ))}
               </div>
               <p className="text-sm text-muted">¿Te han gustado? El método completo tiene muchas más rutinas adaptadas a tu situación.</p>
-              <div style={{ marginTop: '1.25rem' }}>
-                <button className="btn-coral" style={{ fontSize: '0.95rem', padding: '0.9rem 2rem' }} onClick={() => navigate('/programa-4-semanas')}>
-                  Recibe una semana gratis
-                </button>
-              </div>
             </div>
           </div>
         </div>

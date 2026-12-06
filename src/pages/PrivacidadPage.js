@@ -75,7 +75,11 @@ const DOC = {
       "8. Cookies",
       [
         "Esta web utiliza cookies propias y de terceros para que funcione correctamente, para analizar la navegación y para medir nuestras campañas publicitarias.",
-        "Las cookies técnicas son necesarias para el funcionamiento de la web. Las de análisis y publicidad solo se instalan si las aceptas, y puedes cambiar tu elección en cualquier momento desde la configuración de tu navegador."
+        "Cookies técnicas: necesarias para que la web funcione y para recordar tu elección sobre cookies. No requieren consentimiento.",
+        "Cookies de análisis (Google Analytics, a través de Google Tag Manager): nos ayudan a saber cuántas personas visitan la web y qué páginas ven.",
+        "Cookies de publicidad y medición (píxel de Meta y AnyTrack): miden qué anuncios funcionan.",
+        "Las cookies de análisis y publicidad solo se activan si pulsas «Aceptar» en el aviso de cookies. Si pulsas «Rechazar», no se instalan.",
+        "Puedes cambiar tu elección en cualquier momento desde el enlace «Configurar cookies» del pie de la web, o borrar las cookies desde la configuración de tu navegador."
       ]
     ],
     [

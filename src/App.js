@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation, Navigate } from 'react-route
 import Footer from './components/Footer';
 import Header from './components/Header';
 import VideoModal from './components/VideoModal';
+import CookieBanner from './components/CookieBanner';
 import ConfirmacionPage from './pages/ConfirmacionPage';
 import HomePage from './pages/HomePage';
 import ProgramaPage from './pages/ProgramaPage';
@@ -38,7 +39,7 @@ function AppContent() {
     document.body.style.overflow = selectedVideo ? 'hidden' : '';
   }, [selectedVideo]);
 
-  const noHeaderFooter = ['/masterclass', '/masterclass-recuperacion', '/gracias-masterclass', '/gracias-lista-espera', '/gracias-avanza', '/lista-espera-activate', '/acceso-prioritario', '/historia-mamen', '/gracias-lista-espera-activate', '/venta-activate', '/clase-gratis'].includes(location.pathname);
+  const noHeaderFooter = ['/masterclass', '/gracias-masterclass', '/gracias-lista-espera', '/gracias-avanza', '/lista-espera-activate', '/acceso-prioritario', '/historia-mamen', '/gracias-lista-espera-activate', '/venta-activate', '/clase-gratis'].includes(location.pathname);
 
   const currentPage = location.pathname === '/programa-4-semanas' ? 'programa'
     : location.pathname === '/confirmacion' ? 'confirmacion'
@@ -81,6 +82,7 @@ function AppContent() {
       {selectedVideo && (
         <VideoModal video={selectedVideo} onClose={() => setSelectedVideo(null)} />
       )}
+      <CookieBanner />
     </div>
   );
 }

@@ -38,11 +38,8 @@ export default function MasterclassSeptiembrePage() {
         <meta name="twitter:image" content="https://esencialsusanaares.com/images/susana-og-new.jpg" />
       </Helmet>
 
-      {/* ── HEADER mínimo ── */}
-      <div style={{ textAlign: 'center', padding: '1.5rem 1.5rem 0' }}>
-        <div style={{ fontFamily: 'var(--serif)', fontSize: '1.4rem', letterSpacing: '0.2em', color: 'var(--black)', lineHeight: 1 }}>ESENCIAL</div>
-        <div style={{ fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--coral)', marginTop: 2 }}>Susana Ares</div>
-      </div>
+      {/* Espacio para el menú fijo de la web */}
+      <div style={{ height: 72 }} />
 
       {/* ── HERO ── */}
       <section style={{ background: 'linear-gradient(to bottom, var(--peach) 0%, var(--white) 100%)', padding: '1.75rem 1.5rem 0' }}>
