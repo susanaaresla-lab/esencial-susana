@@ -50,7 +50,7 @@ const PLAZAS = [
 
 const INCLUYE = [
   ['36', 'entrenamientos', '3 rutinas a la semana durante 3 meses.'],
-  ['12', 'domingos de mente', 'Cada domingo, un vídeo de trabajo de mente.'],
+  ['8', 'domingos de mente', 'Un vídeo de trabajo de mente en domingo, para cerrar la semana.'],
   ['3', 'bonus', 'Forman parte del camino. Te los cuento con detalle en la lista.'],
 ];
 
@@ -82,7 +82,7 @@ const FAQS = [
   { q: '¿Cuándo empieza Avanza?', a: 'La edición de enero, la primera del año, empieza el 11 de enero para todas las mamás. Si estás en la lista, te aviso la primera.' },
   { q: '¿Cuántas plazas hay?', a: 'Máximo 10 plazas en cada edición, y hay 3 ediciones al año. Esta es la edición de enero.' },
   { q: '¿Necesito haber hecho Actívate?', a: 'Sí. Avanza parte de la base que construyes en Actívate.' },
-  { q: '¿En qué se diferencia de Actívate?', a: 'Todo el contenido es nuevo: más intensidad, impacto progresivo y un trabajo de mente semanal durante 3 meses.' },
+  { q: '¿En qué se diferencia de Actívate?', a: 'Todo el contenido es nuevo: más intensidad, impacto progresivo y 8 domingos de trabajo de mente durante los 3 meses.' },
   { q: '¿Podré pagarlo a plazos?', a: 'Sí. Podrás pagarlo de una vez o financiarlo en 3 cuotas, desde 179 € al mes. Te doy todos los detalles en cuanto abra.' },
   { q: '¿Apuntarme me compromete a algo?', a: 'No. Solo recibes la información y el aviso de apertura. Decides después.' },
 ];

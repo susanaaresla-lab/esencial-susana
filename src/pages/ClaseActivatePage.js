@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const CLASS_DATE = new Date('2026-12-03T21:00:00+01:00');
+const CLASS_DATE = new Date('2027-01-14T21:00:00+01:00');
 // Mismo formulario que la lista de espera de Actívate (decisión de Susana).
 const EO_FORM_ID = 'bbfaed1a-513e-11f1-bf07-67defba4d3c4';
 
@@ -64,26 +64,26 @@ const scrollToForm = (e) => {
 const testimonios = ['/images/testimonio-1.jpg', '/images/testimonio-2.jpg', '/images/testimonio-3.jpg', '/images/testimonio-4.jpg'];
 
 const claves = [
-  ['1', 'La respiración', 'Es la base. Después del embarazo respiramos con el pecho y el abdomen no se activa.'],
-  ['2', 'Activar el abdomen profundo', 'Tu faja natural, y por qué los abdominales clásicos no son la solución.'],
-  ['3', 'Mantenerte activa', 'Caminar, moverte en tu día a día y coger a tu bebé sin hacerte daño.'],
-  ['4', 'La alimentación', 'No se trata de hacer dieta, sino de desinflamar y nutrirte.'],
-  ['5', 'La mente', 'Constancia sin perfección: la acción va antes que la motivación.'],
+  ['1', 'Por qué lo dejas', 'Y no es falta de fuerza de voluntad. Lo que hace que casi todas abandonemos en enero, y cómo evitarlo esta vez.'],
+  ['2', 'Por dónde empezar', 'El orden que tu cuerpo necesita después de la cesárea o el parto, aunque hayan pasado años.'],
+  ['3', 'Moverte sin miedo', 'Cómo saber que lo estás haciendo bien y qué señales te dicen que vayas más despacio.'],
+  ['4', 'Encajarlo en tu día', 'Cómo cuidarte con 15 minutos, con un bebé, un trabajo y una casa.'],
+  ['5', 'Tu primer paso', 'Te vas de la clase sabiendo qué hacer a partir del día siguiente, paso a paso.'],
 ];
 
 export default function ClaseActivatePage() {
   return (
     <div style={{ fontSize: '1.1rem', lineHeight: 1.6 }}>
       <Helmet>
-        <title>Clase gratuita en directo: las 5 claves | Esencial Susana Ares</title>
-        <meta name="description" content="Clase gratuita en directo el jueves 3 de diciembre a las 21:00 (hora España): las 5 claves para recuperar tu cuerpo después de la cesárea o el parto, aunque hayan pasado años." />
-        <meta property="og:title" content="Clase gratuita: las 5 claves para recuperar tu cuerpo después de la cesárea o el parto" />
+        <title>Clase gratuita en directo: cómo volver a cuidar tu cuerpo | Esencial Susana Ares</title>
+        <meta name="description" content="Clase gratuita en directo el jueves 14 de enero a las 21:00 (hora España): cómo volver a cuidar tu cuerpo después de la cesárea o el parto, sin miedo a hacerte daño y sin dejarlo a las dos semanas." />
+        <meta property="og:title" content="Clase gratuita: cómo volver a cuidar tu cuerpo después de la cesárea o el parto, sin miedo y sin dejarlo" />
         <meta property="og:url" content="https://esencialsusanaares.com/clase-gratis" />
       </Helmet>
 
       {/* ── Barra superior fija con cuenta atrás ── */}
       <div style={{ background: 'var(--black)', color: 'white', position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, padding: '0.7rem 1rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '0.5rem 1.75rem' }}>
-        <p style={{ ...eyebrow, fontSize: '0.75rem' }}>Clase gratuita en directo · Jueves 3 dic · 21:00 h España</p>
+        <p style={{ ...eyebrow, fontSize: '0.75rem' }}>Clase gratuita en directo · Jueves 14 ene · 21:00 h España</p>
         <Countdown />
       </div>
       <div style={{ height: 76 }} />
@@ -93,10 +93,10 @@ export default function ClaseActivatePage() {
         <div className="container" style={{ paddingTop: '4.5rem', paddingBottom: '5rem', display: 'flex', flexWrap: 'wrap', gap: '3rem', alignItems: 'center' }}>
           <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1.3rem' }}>
             <p style={{ ...serif, fontStyle: 'italic', fontSize: '1.5rem', color: 'var(--coral)' }}>Clase gratuita en directo</p>
-            <h1 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.3rem, 5.5vw, 3.6rem)', lineHeight: 1.05, textWrap: 'balance' }}>Las 5 claves para recuperar tu cuerpo después de la cesárea o el parto, aunque hayan pasado años.</h1>
-            <p style={{ maxWidth: '34em', color: 'rgba(26,26,26,0.78)' }}>Una hora conmigo, en directo, para que entiendas por qué tu cuerpo no responde como esperas y qué hacer para empezar a recuperarlo hoy. Sin dietas ni abdominales eternos. Incluye dos ejercicios para hacer en el momento.</p>
+            <h1 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.3rem, 5vw, 3.4rem)', lineHeight: 1.08, textWrap: 'balance' }}>Cómo volver a cuidar tu cuerpo después de la cesárea o el parto, sin miedo a hacerte daño y sin dejarlo a las dos semanas.</h1>
+            <p style={{ maxWidth: '34em', color: 'rgba(26,26,26,0.78)' }}>Una hora conmigo, en directo. Te explico por qué los propósitos de enero casi nunca duran y por dónde empezar esta vez, en el orden que tu cuerpo necesita.</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-              <p style={{ fontWeight: 700 }}>Jueves 3 de diciembre de 2026 · 21:00 h (hora España) · 60 minutos</p>
+              <p style={{ fontWeight: 700 }}>Jueves 14 de enero de 2027 · 21:00 h (hora España) · 60 minutos</p>
               <p style={{ fontSize: '0.95rem', color: 'rgba(26,26,26,0.7)' }}>14:00 h México · 15:00 h Colombia · 17:00 h Argentina</p>
             </div>
           </div>
@@ -128,8 +128,8 @@ export default function ClaseActivatePage() {
       <section style={{ background: 'var(--black)', color: 'white' }}>
         <div className="container-narrow" style={{ paddingTop: '5rem', paddingBottom: '5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.3rem', textAlign: 'center' }}>
           <p style={{ ...eyebrow, color: 'var(--coral)' }}>Esta clase es para ti si…</p>
-          <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.1rem, 5vw, 3.2rem)', lineHeight: 1.1, textWrap: 'balance' }}>Has tenido una cesárea o un parto y sientes que tu cuerpo no vuelve a ser el de antes.</h2>
-          <p style={{ maxWidth: '34em', color: 'rgba(255,255,255,0.8)' }}>Da igual si fue hace dos meses o hace cinco años. El abdomen profundo es un músculo y se puede activar en cualquier momento.</p>
+          <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.1rem, 5vw, 3.2rem)', lineHeight: 1.1, textWrap: 'balance' }}>Cada enero te prometes que este año te vas a cuidar. Y a las pocas semanas lo dejas.</h2>
+          <p style={{ maxWidth: '34em', color: 'rgba(255,255,255,0.8)' }}>Has tenido una cesárea o un parto, no sabes por dónde empezar sin hacerte daño y has probado rutinas sueltas sin sentir que avanzas. Da igual si fue hace dos meses o hace cinco años: empieza desde donde estás.</p>
           <p style={{ ...serif, fontStyle: 'italic', fontSize: 'clamp(1.5rem, 3.5vw, 2rem)', lineHeight: 1.3, color: 'var(--coral)' }}>No te falta fuerza de voluntad. Te faltaba un plan con orden.</p>
           <a href="#registro" onClick={scrollToForm} className="btn-coral" style={{ textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, marginTop: '0.5rem' }}>Quiero reservar mi plaza</a>
         </div>
@@ -176,7 +176,7 @@ export default function ClaseActivatePage() {
       {/* ── Cierre ── */}
       <section style={{ background: 'var(--black)', color: 'white' }}>
         <div className="container-narrow" style={{ paddingTop: '5.5rem', paddingBottom: '5.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.4rem', textAlign: 'center' }}>
-          <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', lineHeight: 1.08, textWrap: 'balance' }}>Nos vemos en directo el jueves 3 de diciembre.</h2>
+          <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', lineHeight: 1.08, textWrap: 'balance' }}>Nos vemos en directo el jueves 14 de enero.</h2>
           <p style={{ maxWidth: '34em', color: 'rgba(255,255,255,0.8)' }}>Reserva tu plaza y te mando el enlace por email y por WhatsApp.</p>
           <a href="#registro" onClick={scrollToForm} className="btn-coral" style={{ textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>Reservar mi plaza gratis</a>
         </div>
@@ -184,7 +184,7 @@ export default function ClaseActivatePage() {
 
       {/* ── Pie ── */}
       <section style={{ background: 'white', padding: '3rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem', textAlign: 'center' }}>
-        <p style={{ fontWeight: 700 }}>Jueves 3 de diciembre de 2026 · 21:00 h</p>
+        <p style={{ fontWeight: 700 }}>Jueves 14 de enero de 2027 · 21:00 h</p>
         <p style={{ fontSize: '0.9rem', color: 'rgba(26,26,26,0.6)' }}>Hora España</p>
         <p style={{ ...serif, fontStyle: 'italic', fontSize: '1.4rem', marginTop: '1rem' }}>Con cariño, Susana</p>
         <p style={{ ...eyebrow, fontSize: '0.75rem', color: 'rgba(26,26,26,0.6)' }}>Esencial Susana Ares</p>
