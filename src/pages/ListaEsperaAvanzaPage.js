@@ -150,7 +150,7 @@ export default function ListaEsperaAvanzaPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', background: SAND, borderRadius: 12, padding: '1.5rem' }}>
               <b style={{ fontSize: '1rem' }}>Déjame tu email y te aviso antes que a nadie</b>
               <EOForm instanceId="hero" />
-              <span style={{ fontSize: '0.88rem', color: '#555' }}>Sin spam. Solo te escribiré para contarte cómo es Avanza por dentro y cuándo abre.</span>
+              <span style={{ fontSize: '0.88rem', color: '#555' }}>Te enviaré contenido útil y avisos de mis programas, como cuándo abre Avanza.</span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1rem', alignItems: 'center', border: `1.5px solid ${CORAL}`, borderRadius: 12, padding: '1rem 1.25rem' }}>
               <span style={{ ...serif, fontWeight: 700, fontSize: '1.65rem' }}>Desde 179 € al mes</span>
@@ -305,7 +305,7 @@ export default function ListaEsperaAvanzaPage() {
           <h2 style={h2({ fontSize: 'clamp(2.2rem, 5vw, 3rem)' })}>¿Lista para el siguiente nivel?</h2>
           <p style={{ margin: 0, fontSize: '1.15rem', color: '#ccc' }}>Solo hay 10 plazas en la edición de enero. Apúntate y te cuento todo sobre Avanza antes de que abra. Desde 179 € al mes, en 3 cuotas.</p>
           <EOForm instanceId="bottom" />
-          <span style={{ fontSize: '0.88rem', color: '#bbb' }}>Sin spam. Puedes darte de baja cuando quieras.</span>
+          <span style={{ fontSize: '0.88rem', color: '#bbb' }}>Te enviaré contenido útil y avisos de mis programas. Puedes darte de baja cuando quieras.</span>
         </div>
       </section>
     </div>

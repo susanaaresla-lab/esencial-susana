@@ -79,7 +79,7 @@ export default function MasterclassPage() {
           <div style={{ background: 'var(--white)', borderRadius: 8, padding: '2rem', boxShadow: '0 4px 32px rgba(0,0,0,0.08)' }}>
             <div id="eo-form-container-ev" />
             <p style={{ fontSize: '0.8rem', color: 'rgba(26,26,26,0.4)', marginTop: '1rem' }}>
-              Sin spam. Solo te enviaremos el enlace de acceso a la masterclass.
+              Te enviaré el acceso a la masterclass, contenido útil y avisos de mis programas.
             </p>
           </div>
         </div>

@@ -73,7 +73,7 @@ export default function MasterclassSeptiembrePage() {
             </h2>
             <div id="eo-form-container-mc" />
             <p style={{ fontSize: '0.8rem', color: 'rgba(26,26,26,0.4)', marginTop: '1rem' }}>
-              Sin spam. Solo te enviaremos el enlace de acceso a la masterclass.
+              Te enviaré el acceso a la masterclass, contenido útil y avisos de mis programas.
             </p>
           </div>
           <p className="t-serif-italic" style={{ fontSize: '0.975rem', color: 'rgba(26,26,26,0.6)', marginTop: '1.5rem', lineHeight: 1.6 }}>

@@ -108,7 +108,7 @@ export default function ListaEsperaPage() {
             </p>
             <div id="eo-form-container" />
             <p style={{ fontSize: '0.8rem', color: 'rgba(26,26,26,0.4)', marginTop: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}>
-              <Shield size={12} /> Sin spam. Solo te avisaremos cuando abra el acceso prioritario.
+              <Shield size={12} /> Te enviaré contenido útil y avisos de mis programas.
             </p>
           </div>
         </div>
