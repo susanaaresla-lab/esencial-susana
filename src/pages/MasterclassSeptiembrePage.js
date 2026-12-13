@@ -13,7 +13,7 @@ export default function MasterclassSeptiembrePage() {
 
   useEffect(() => {
     const script = document.createElement('script');
-    script.src = 'https://eocampaign1.com/form/dd3fa57e-8d0c-11f1-a151-b3814c2745b8.js';
+    script.src = 'https://eomail4.com/form/dd3fa57e-8d0c-11f1-a151-b3814c2745b8.js';
     script.setAttribute('data-form', 'dd3fa57e-8d0c-11f1-a151-b3814c2745b8');
     script.async = true;
     document.getElementById('eo-form-container-mc')?.appendChild(script);

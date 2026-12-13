@@ -8,7 +8,7 @@ export default function ListaEsperaPage() {
 
   useEffect(() => {
     const script = document.createElement('script');
-    script.src = 'https://eocampaign1.com/form/bbfaed1a-513e-11f1-bf07-67defba4d3c4.js';
+    script.src = 'https://eomail4.com/form/bbfaed1a-513e-11f1-bf07-67defba4d3c4.js';
     script.setAttribute('data-form', 'bbfaed1a-513e-11f1-bf07-67defba4d3c4');
     script.async = true;
     document.getElementById('eo-form-container')?.appendChild(script);

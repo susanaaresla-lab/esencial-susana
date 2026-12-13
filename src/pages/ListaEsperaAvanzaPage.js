@@ -22,7 +22,7 @@ function EOForm({ instanceId = 'default' }) {
     const container = document.getElementById(containerId);
     if (!container) return;
     const script = document.createElement('script');
-    script.src = `https://eocampaign1.com/form/${EO_FORM_ID}.js`;
+    script.src = `https://eomail4.com/form/${EO_FORM_ID}.js`;
     script.setAttribute('data-form', EO_FORM_ID);
     script.async = true;
     container.appendChild(script);
