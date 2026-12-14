@@ -80,18 +80,38 @@ export default function ListaEsperaActivatePage() {
       </div>
       <div className="lea-spacer" style={{ height: 76 }} />
 
-      {/* ── Hero + formulario ── */}
-      <section style={{ background: 'white' }}>
-        <div className="container" style={{ paddingTop: '4.5rem', paddingBottom: '5rem', display: 'flex', flexWrap: 'wrap', gap: '3rem', alignItems: 'center' }}>
-          <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1.3rem' }}>
+      {/* ── Hero con foto + formulario ── */}
+      <style>{`
+        .lea-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 4rem; align-items: center; }
+        .lea-photo { position: relative; justify-self: center; width: 100%; max-width: 440px; }
+        .lea-photo::before { content: ''; position: absolute; inset: 1.5rem -1.5rem -1.5rem 1.5rem; border: 2px solid var(--coral); border-radius: 200px 200px 12px 12px; }
+        .lea-photo img { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 20%; border-radius: 200px 200px 12px 12px; }
+        .lea-badge { position: absolute; left: -1.75rem; bottom: 2.5rem; background: white; border-radius: 10px; padding: 0.9rem 1.2rem; box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+        @media (max-width: 860px) {
+          .lea-hero { grid-template-columns: 1fr; gap: 2.5rem; }
+          .lea-photo { order: -1; max-width: 220px; }
+          .lea-photo::before { inset: 1rem -1rem -1rem 1rem; }
+          .lea-badge { left: -1.5rem; bottom: 1rem; padding: 0.7rem 1rem; transform: scale(0.75); transform-origin: bottom left; }
+        }
+      `}</style>
+      <section style={{ background: 'linear-gradient(180deg, var(--peach) 0%, white 100%)', overflow: 'hidden' }}>
+        <div className="container lea-hero" style={{ paddingTop: '4rem', paddingBottom: '5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.3rem' }}>
             <p style={{ ...serif, fontStyle: 'italic', fontSize: '1.5rem', color: 'var(--coral)' }}>Actívate está a punto de abrir sus puertas…</p>
-            <h1 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.4rem, 6vw, 3.9rem)', lineHeight: 1.05, textWrap: 'balance' }}>Reconstruye la base de tu cuerpo después de la cesárea.</h1>
+            <h1 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2.4rem, 5.5vw, 3.7rem)', lineHeight: 1.05, textWrap: 'balance' }}>Reconstruye la base de tu cuerpo después de la cesárea.</h1>
             <p style={{ maxWidth: '34em', color: 'rgba(26,26,26,0.78)' }}>Sin dietas ni bebidas milagro. Con rutinas cortas, de 15 a 30 minutos, adaptadas a tu proceso y grabadas para que las hagas a tu ritmo, cuando puedas, como necesita una madre. Estamos preparando la nueva apertura de Actívate: 4 semanas para volver a confiar en tu cuerpo, paso a paso.</p>
             <p style={{ fontWeight: 700 }}>Las inscripciones abren el 14 de enero de 2027.</p>
+            <div id="lista" style={{ marginTop: '0.5rem', background: 'white', borderRadius: 8, padding: '2rem 1.75rem', boxShadow: '0 4px 32px rgba(0,0,0,0.1)', borderTop: '4px solid var(--coral)', scrollMarginTop: 100, maxWidth: 520 }}>
+              <p style={{ ...eyebrow, color: 'var(--coral)', marginBottom: '1rem' }}>Únete a la lista de espera</p>
+              <EOForm />
+            </div>
           </div>
-          <div id="lista" style={{ flex: '1 1 340px', minWidth: 0, background: 'white', borderRadius: 8, padding: '2rem 1.75rem', boxShadow: '0 4px 32px rgba(0,0,0,0.1)', borderTop: '4px solid var(--coral)', scrollMarginTop: 100 }}>
-            <p style={{ ...eyebrow, color: 'var(--coral)', marginBottom: '1rem' }}>Únete a la lista de espera</p>
-            <EOForm />
+          <div className="lea-photo">
+            <img src="/images/susana-listaespera2.jpg" alt="Susana Ares, creadora de Actívate" />
+            <div className="lea-badge">
+              <p style={{ ...serif, fontWeight: 600, fontSize: '1.9rem', lineHeight: 1, color: 'var(--coral)' }}>+3.000</p>
+              <p style={{ fontSize: '0.85rem', lineHeight: 1.3 }}>mamás se han<br />recuperado conmigo</p>
+            </div>
           </div>
         </div>
       </section>
