@@ -9,7 +9,7 @@ export default function GraciasAvanzaPage() {
     <div style={{ minHeight: '100vh', background: 'var(--white)', fontFamily: 'var(--sans)', display: 'flex', flexDirection: 'column' }}>
 
       <Helmet>
-        <title>¡Ya estás en la lista! | Método Esencial Madre: Avanza</title>
+        <title>¡Ya tengo tu mensaje! | Método Esencial Madre: Avanza</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -30,10 +30,10 @@ export default function GraciasAvanzaPage() {
 
           <div className="t-label" style={{ color: 'var(--coral)', marginBottom: '0.75rem' }}>Método Esencial Madre · Avanza</div>
           <h1 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 5vw, 2.75rem)', color: 'var(--black)', fontWeight: 400, lineHeight: 1.2, marginBottom: '1.25rem' }}>
-            ¡Ya estás en la lista!
+            ¡Ya tengo tu mensaje!
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'rgba(26,26,26,0.75)', lineHeight: 1.75, marginBottom: '2.5rem' }}>
-            La edición de enero de Avanza empieza el 11 de enero. Serás la primera en saberlo, con acceso prioritario y precio especial. Mientras tanto, te iré contando más sobre el programa.
+            La edición de enero de Avanza empieza el 11 de enero. En 24–48 horas te escribo para decirte si todavía hay plazas y cómo reservar la tuya.
           </p>
 
           {/* Confirmar email */}

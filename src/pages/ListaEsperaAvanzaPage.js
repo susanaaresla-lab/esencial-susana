@@ -51,7 +51,7 @@ const PLAZAS = [
 const INCLUYE = [
   ['36', 'entrenamientos', '3 rutinas a la semana durante 3 meses.'],
   ['8', 'domingos de mente', 'Un vídeo de trabajo de mente en domingo, para cerrar la semana.'],
-  ['3', 'bonus', 'Forman parte del camino. Te los cuento con detalle en la lista.'],
+  ['3', 'bonus', 'Forman parte del camino, dentro del programa.'],
 ];
 
 const MESES = [
@@ -61,8 +61,8 @@ const MESES = [
 ];
 
 const VENTAJAS = [
-  ['Te enteras la primera', 'Recibes el aviso de apertura antes que nadie. Solo hay 10 plazas y la edición de enero empieza el 11 de enero.'],
-  ['Ves Avanza por dentro', 'Te enseño las rutinas, el calendario y cómo trabajamos la mente antes de que abra.'],
+  ['1. Rellena el formulario', 'Déjame tu nombre y tu email. No te compromete a nada.'],
+  ['2. Te respondo en 24–48 horas', 'Te digo si todavía hay plazas y, si queda, te mando el enlace para reservar la tuya. Empezamos el 11 de enero.'],
 ];
 
 const SI_ES = [
@@ -79,12 +79,12 @@ const NO_ES = [
 ];
 
 const FAQS = [
-  { q: '¿Cuándo empieza Avanza?', a: 'La edición de enero, la primera del año, empieza el 11 de enero para todas las mamás. Si estás en la lista, te aviso la primera.' },
+  { q: '¿Cuándo empieza Avanza?', a: 'La edición de enero, la primera del año, empieza el 11 de enero para todas.' },
   { q: '¿Cuántas plazas hay?', a: 'Máximo 10 plazas en cada edición, y hay 3 ediciones al año. Esta es la edición de enero.' },
   { q: '¿Necesito haber hecho Actívate?', a: 'Sí. Avanza parte de la base que construyes en Actívate.' },
   { q: '¿En qué se diferencia de Actívate?', a: 'Todo el contenido es nuevo: más intensidad, impacto progresivo y 8 domingos de trabajo de mente durante los 3 meses.' },
-  { q: '¿Podré pagarlo a plazos?', a: 'Sí. Podrás pagarlo de una vez o financiarlo en 3 cuotas, desde 179 € al mes. Te doy todos los detalles en cuanto abra.' },
-  { q: '¿Apuntarme me compromete a algo?', a: 'No. Solo recibes la información y el aviso de apertura. Decides después.' },
+  { q: '¿Podré pagarlo a plazos?', a: 'Sí. Son 499 € en un único pago, que es la opción más económica. Si lo prefieres, también puedes pagarlo en 2 o 3 cuotas; en ese caso el total es un poco más alto.' },
+  { q: '¿Escribirte me compromete a algo?', a: 'No. Te digo si quedan plazas y cómo reservar la tuya. Decides después.' },
 ];
 
 function FaqItem({ q, a, defaultOpen }) {
@@ -114,9 +114,9 @@ export default function ListaEsperaAvanzaPage() {
   return (
     <div style={{ paddingTop: 64, background: BG, color: INK, fontFamily: 'var(--sans)' }}>
       <Helmet>
-        <title>Avanza · Lista de espera | Esencial Susana Ares</title>
-        <meta name="description" content="Avanza: el programa de 3 meses para mamás que ya completaron Actívate. Edición de enero con un máximo de 10 plazas. Empieza el 11 de enero. Apúntate a la lista y te aviso la primera." />
-        <meta property="og:title" content="Avanza · Lista de espera" />
+        <title>Avanza · Programa de 3 meses | Esencial Susana Ares</title>
+        <meta name="description" content="Avanza: el programa de 3 meses para madres que ya completaron Actívate. Edición de enero con un máximo de 10 plazas. Empieza el 11 de enero." />
+        <meta property="og:title" content="Avanza · Programa de 3 meses" />
         <meta property="og:description" content="Reconectar fue el inicio. Ahora toca transformarte. Programa de 3 meses, continuación de Actívate." />
         <meta property="og:image" content="https://esencialsusanaares.com/images/susana-og-new.jpg" />
         <meta property="og:url" content="https://esencialsusanaares.com/programa-avanza" />
@@ -148,13 +148,14 @@ export default function ListaEsperaAvanzaPage() {
               ))}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', background: SAND, borderRadius: 12, padding: '1.5rem' }}>
-              <b style={{ fontSize: '1rem' }}>Déjame tu email y te aviso antes que a nadie</b>
+              <b style={{ fontSize: '1rem' }}>Escríbeme para saber si todavía hay plazas. Máximo 10 plazas.</b>
+              <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.45 }}><strong style={{ color: CORAL }}>Empezamos el 11 de enero, ¡date prisa!</strong> <strong>Las inscripciones cierran el domingo 10 a las 23:00 h.</strong></p>
               <EOForm instanceId="hero" />
-              <span style={{ fontSize: '0.88rem', color: '#555' }}>Te enviaré contenido útil y avisos de mis programas, como cuándo abre Avanza.</span>
+              <span style={{ fontSize: '0.88rem', color: '#555' }}>Te respondo en 24–48 horas. También te enviaré contenido útil y avisos de mis programas.</span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1rem', alignItems: 'center', border: `1.5px solid ${CORAL}`, borderRadius: 12, padding: '1rem 1.25rem' }}>
-              <span style={{ ...serif, fontWeight: 700, fontSize: '1.65rem' }}>Desde 179 € al mes</span>
-              <span style={{ fontSize: '1rem', color: '#444' }}>Podrás financiarlo en 3 cuotas. Te doy todos los detalles al abrir.</span>
+              <span style={{ ...serif, fontWeight: 700, fontSize: '1.65rem' }}>499 € en un único pago</span>
+              <span style={{ fontSize: '1rem', color: '#444' }}>También puedes pagarlo en 2 o 3 cuotas.</span>
             </div>
           </div>
           <div style={{ minWidth: 0, width: '100%', maxWidth: 600, justifySelf: 'center', aspectRatio: '4 / 5', borderRadius: 28, overflow: 'hidden', background: '#EAE3DA' }}>
@@ -237,7 +238,7 @@ export default function ListaEsperaAvanzaPage() {
           <div style={{ background: INK, color: '#fff', borderRadius: 24, padding: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ flex: '999 1 420px', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <span style={eyebrow()}>Y hay más…</span>
-              <p style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.55 }}>3 bonus que forman parte del camino. Te lo cuento todo, con detalle, a las mamás de la lista.</p>
+              <p style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.55 }}>3 bonus que forman parte del camino. Escríbeme y te lo cuento con detalle.</p>
             </div>
             <a href="#apuntate" onClick={goForm} style={{ flex: '0 0 auto', background: CORAL, color: BG, textDecoration: 'none', fontWeight: 600, fontSize: '1rem', letterSpacing: '0.03em', padding: '1.1rem 1.75rem', borderRadius: 4 }}>Quiero que me lo cuentes</a>
           </div>
@@ -246,7 +247,7 @@ export default function ListaEsperaAvanzaPage() {
 
       {/* ── ¿Por qué apuntarte? ── */}
       <section style={{ maxWidth: 1000, margin: '0 auto', padding: '5rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-        <h2 style={h2({ textAlign: 'center' })}>¿Por qué apuntarte a la lista?</h2>
+        <h2 style={h2({ textAlign: 'center' })}>¿Cómo conseguir tu plaza?</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
           {VENTAJAS.map(([t, d]) => (
             <div key={t} style={{ border: '1.5px solid #e2e2e2', borderRadius: 22, padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
@@ -303,7 +304,8 @@ export default function ListaEsperaAvanzaPage() {
       <section id="apuntate" style={{ background: INK, color: '#fff' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', padding: '6rem 1.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '1.4rem', alignItems: 'center' }}>
           <h2 style={h2({ fontSize: 'clamp(2.2rem, 5vw, 3rem)' })}>¿Lista para el siguiente nivel?</h2>
-          <p style={{ margin: 0, fontSize: '1.15rem', color: '#ccc' }}>Solo hay 10 plazas en la edición de enero. Apúntate y te cuento todo sobre Avanza antes de que abra. Desde 179 € al mes, en 3 cuotas.</p>
+          <p style={{ margin: 0, fontSize: '1.15rem', color: '#ccc' }}>Escríbeme para saber si todavía hay plazas en la edición de enero. Máximo 10 plazas. 499 € en un único pago, o en 2 o 3 cuotas.</p>
+          <p style={{ margin: 0, fontSize: '1.2rem', lineHeight: 1.45 }}><strong style={{ color: CORAL }}>Empezamos el 11 de enero, ¡date prisa!</strong> <strong>Las inscripciones cierran el domingo 10 a las 23:00 h.</strong></p>
           <EOForm instanceId="bottom" />
           <span style={{ fontSize: '0.88rem', color: '#bbb' }}>Te enviaré contenido útil y avisos de mis programas. Puedes darte de baja cuando quieras.</span>
         </div>
