@@ -1,198 +1,199 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Check, Mail, Clock, ShieldCheck, Zap } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 const VIDEO_ID = 'q0hSQVz4z8o';
+const WHATSAPP_URL = 'https://chat.whatsapp.com/F8TtukhhJS0BSlvAguplXS?mode=gi_t';
 
-// Comparte el mismo countdown de 48h que la página de acceso prioritario:
-// si ya lo empezó aquí, sigue corriendo igual al llegar a /acceso-prioritario.
-const COUNTDOWN_HOURS = 48;
-const COUNTDOWN_STORAGE_KEY = 'ap_countdown_deadline';
+// Fechas reales del lanzamiento de enero de 2027. La página cambia sola cuando pasan.
+const FIN_CLASE_DUDAS = new Date('2027-01-07T21:30:00+01:00');
+const FIN_CLASE_DIRECTO = new Date('2027-01-14T21:30:00+01:00');
+const FIN_OFERTA = new Date('2027-01-16T23:00:00+01:00');
 
-function getVisitorDeadline() {
-  try {
-    const stored = localStorage.getItem(COUNTDOWN_STORAGE_KEY);
-    if (stored) {
-      const deadline = parseInt(stored, 10);
-      if (!isNaN(deadline)) return deadline;
-    }
-    const newDeadline = Date.now() + COUNTDOWN_HOURS * 3600000;
-    localStorage.setItem(COUNTDOWN_STORAGE_KEY, String(newDeadline));
-    return newDeadline;
-  } catch (e) {
-    return Date.now() + COUNTDOWN_HOURS * 3600000;
+const PAGO_97 = 'https://pay.hotmart.com/M106127773H?checkoutMode=10';
+const PAGO_147 = 'https://pay.hotmart.com/M106127773H?off=4aeiw6m5&checkoutMode=10&bid=1796544420589';
+
+function getDirecto() {
+  const ahora = Date.now();
+  if (ahora < FIN_CLASE_DUDAS) {
+    return {
+      t: 'Todas tus dudas, resueltas en directo',
+      d: 'Jueves 7 de enero, 21:00 h (España). Me preguntas lo que quieras y te respondo yo. El enlace solo lo comparto en el grupo.',
+    };
   }
+  if (ahora < FIN_CLASE_DIRECTO) {
+    return {
+      t: 'Mi próxima clase en directo',
+      d: 'Jueves 14 de enero, 21:00 h (España). Te explico por dónde empezar, paso a paso. En el grupo te aviso y te paso el enlace.',
+    };
+  }
+  return {
+    t: 'Un sitio donde preguntar tus dudas',
+    d: 'Me escribes en el grupo lo que te preocupa y te leo yo.',
+  };
 }
 
-function CountdownInline() {
-  const [deadline] = useState(getVisitorDeadline);
-  const calcTimeLeft = () => {
-    const diff = deadline - Date.now();
-    if (diff <= 0) return null;
-    return {
-      h: Math.floor(diff / 3600000),
-      m: Math.floor((diff % 3600000) / 60000),
-      s: Math.floor((diff % 60000) / 1000)
-    };
-  };
-  const [timeLeft, setTimeLeft] = useState(calcTimeLeft);
-  useEffect(() => {
-    const timer = setInterval(() => setTimeLeft(calcTimeLeft()), 1000);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deadline]);
-  if (!timeLeft) return null;
-  const pad = (n) => String(n).padStart(2, '0');
+const serif = { fontFamily: 'var(--serif)' };
+const suave = 'rgba(26,26,26,0.75)';
+
+function BotonWhatsApp({ children, style }) {
   return (
-    <div style={{ background: 'var(--black)', borderRadius: 8, padding: '0.85rem 1.25rem', display: 'inline-flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-      <Clock size={16} style={{ color: 'var(--coral)', flexShrink: 0 }} />
-      <span style={{ fontSize: '0.85rem', color: 'white', fontWeight: 600 }}>
-        Tu descuento caduca en {pad(timeLeft.h)}h : {pad(timeLeft.m)}m : {pad(timeLeft.s)}s
+    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-coral"
+      style={{ fontSize: '1.1rem', fontWeight: 700, padding: '1.15rem 1.5rem', width: '100%', maxWidth: 460, textAlign: 'center', ...style }}>
+      {children}
+    </a>
+  );
+}
+
+function Paso({ hecho, n, children }) {
+  return (
+    <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', fontWeight: 600 }}>
+      <span aria-hidden="true" style={{ width: 26, height: 26, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem', background: hecho ? 'var(--coral)' : 'transparent', color: hecho ? 'white' : 'var(--coral)', border: '2px solid var(--coral)' }}>
+        {hecho ? <Check size={14} strokeWidth={3} /> : n}
       </span>
-    </div>
+      {children}
+    </li>
   );
 }
 
 export default function GraciasMasterclassPage() {
-  const navigate = useNavigate();
-  const goAccesoPrioritario = () => { navigate('/lista-espera-activate'); window.scrollTo(0, 0); };
+  const grupoRef = useRef(null);
+  const [barraVisible, setBarraVisible] = useState(true);
+  const directo = getDirecto();
+  const enOferta = Date.now() < FIN_OFERTA;
+
+  // La barra fija se esconde cuando ya se ve el botón del grupo (o lo que va después).
+  useEffect(() => {
+    const comprobar = () => {
+      if (grupoRef.current) setBarraVisible(grupoRef.current.getBoundingClientRect().bottom > window.innerHeight);
+    };
+    comprobar();
+    window.addEventListener('scroll', comprobar, { passive: true });
+    window.addEventListener('resize', comprobar);
+    return () => {
+      window.removeEventListener('scroll', comprobar);
+      window.removeEventListener('resize', comprobar);
+    };
+  }, []);
+
+  const beneficios = [
+    directo,
+    { t: 'Recomendaciones para empezar tu recuperación', d: 'Qué hacer primero y qué dejar para más adelante, en mensajes cortos que lees en un minuto.' },
+    { t: 'Guías en PDF', d: 'Para que las guardes y vuelvas a ellas cuando las necesites.' },
+    { t: 'Otras madres que están como tú', d: 'Que también empiezan, también tienen dudas y también sacan ratitos de donde no los hay.' },
+  ];
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--white)', fontFamily: 'var(--sans)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--white)', fontFamily: 'var(--sans)', lineHeight: 1.6 }}>
 
       <Helmet>
-        <title>¡Ya estás registrada! | Esencial Susana Ares</title>
+        <title>Tu clase gratuita ya está lista | Esencial Susana Ares</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      {/* ── HEADER mínimo ── */}
-      <div style={{ textAlign: 'center', padding: '1.75rem 1.5rem 0' }}>
-        <div style={{ fontFamily: 'var(--serif)', fontSize: '1.4rem', letterSpacing: '0.2em', color: 'var(--black)', lineHeight: 1 }}>ESENCIAL</div>
-        <div style={{ fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--coral)', marginTop: 2 }}>Susana Ares</div>
+      {/* ── Cabecera mínima ── */}
+      <div style={{ textAlign: 'center', padding: '1.5rem 1.5rem 0' }}>
+        <div style={{ ...serif, fontSize: '1.4rem', letterSpacing: '0.2em', lineHeight: 1 }}>ESENCIAL</div>
+        <div style={{ fontWeight: 600, fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--coral)', marginTop: 2 }}>Susana Ares</div>
       </div>
 
-      {/* ── VÍDEO + CTA (arriba del todo) ── */}
-      <section style={{ padding: '1.5rem 1.5rem 2.5rem' }}>
+      {/* ── Clase ── */}
+      <section style={{ padding: '1.5rem 1.25rem 2.5rem' }}>
         <div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center' }}>
-
-          <div className="t-label" style={{ color: 'var(--coral)', marginBottom: '0.5rem' }}>Masterclass gratuita</div>
-          <h1 className="t-serif" style={{ fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', color: 'var(--black)', fontWeight: 400, lineHeight: 1.2, marginBottom: '0.5rem' }}>
-            Ya puedes ver tu masterclass
+          <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 1.25rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem 1.5rem' }}>
+            <Paso hecho>Tu clase, lista</Paso>
+            <Paso n="2">Únete al grupo</Paso>
+          </ol>
+          <h1 style={{ ...serif, fontSize: 'clamp(2.1rem, 6vw, 3.1rem)', fontWeight: 600, lineHeight: 1.1, marginBottom: '0.6rem', textWrap: 'balance' }}>
+            Tu clase ya está lista. Te falta <em style={{ color: 'var(--coral)' }}>un paso</em>.
           </h1>
-          <p style={{ fontSize: '0.95rem', color: 'rgba(26,26,26,0.6)', marginBottom: '1.5rem' }}>
-            Haz clic en el vídeo para verla
+          <p style={{ fontSize: '1.05rem', color: suave, maxWidth: '32em', margin: '0 auto 1.5rem' }}>
+            Puedes verla ahora o a ratitos. Y antes de irte, entra al grupo: ahí seguimos juntas.
           </p>
-
-          {/* Vídeo incrustado */}
-          <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: 8, overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.12)', marginBottom: '1.75rem' }}>
+          <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: 8, overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.12)' }}>
             <iframe
-              src={`https://www.youtube.com/embed/${VIDEO_ID}`}
-              title="Masterclass - Susana Ares"
-              frameBorder="0"
+              src={`https://www.youtube.com/embed/${VIDEO_ID}?rel=0&playsinline=1`}
+              title="Clase gratuita de Susana Ares"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
-              style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+              style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
             />
           </div>
-
-          {/* CTA principal justo debajo del vídeo */}
-          <div>
-            <CountdownInline />
-          </div>
-          <div>
-            <button
-              className="btn-coral"
-              style={{ fontSize: '1.1rem', padding: '1.1rem 2.5rem', width: '100%', maxWidth: 460 }}
-              onClick={goAccesoPrioritario}
-            >
-              Quiero mi acceso prioritario — desde 97€
-            </button>
-            <p style={{ fontSize: '0.85rem', color: 'rgba(26,26,26,0.55)', marginTop: '0.75rem' }}>
-              ✅ Acceso prioritario 48h · ✅ Ahorras 50€ · ✅ Pago único
-            </p>
-          </div>
         </div>
       </section>
 
-      {/* ── POR QUÉ EMPEZAR AHORA ── */}
-      <section className="section" style={{ background: 'var(--beige)', paddingTop: '2.5rem', paddingBottom: '2.5rem' }}>
-        <div className="container-narrow">
-          <div className="text-center" style={{ marginBottom: '1.75rem' }}>
-            <h2 className="t-serif" style={{ fontSize: 'clamp(1.4rem, 3vw, 1.85rem)', color: 'var(--black)', fontWeight: 400 }}>
-              Lo que acabas de descubrir en la masterclass, ahora puedes empezar a aplicarlo
-            </h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
-            {[
-              { t: 'Construye la base real', d: 'No más tejado sin cimientos: Actívate trabaja respiración, activación y suelo pélvico desde la semana 1.' },
-              { t: 'Adaptado a tu cuerpo', d: 'Específico para cesárea, parto vaginal o histerectomía, sin importar si fue hace meses o años.' },
-              { t: 'A tu ritmo, desde casa', d: '4 semanas de vídeos grabados, sin equipamiento, 12 meses de acceso.' },
-              { t: 'Cuerpo + mente', d: 'Incluye trabajo de fortaleza mental para recuperar también la confianza en ti misma.' },
-            ].map((item, i) => (
-              <div key={i} style={{ background: 'var(--white)', borderRadius: 6, padding: '1.25rem 1.5rem', boxShadow: '0 1px 6px rgba(0,0,0,0.05)', textAlign: 'left' }}>
-                <Check size={16} style={{ color: 'var(--coral)', marginBottom: '0.5rem' }} />
-                <p style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--black)', marginBottom: '0.35rem' }}>{item.t}</p>
-                <p style={{ fontSize: '0.875rem', color: 'rgba(26,26,26,0.7)', lineHeight: 1.6, margin: 0 }}>{item.d}</p>
-              </div>
+      {/* ── Grupo de WhatsApp (lo principal) ── */}
+      <section style={{ background: 'var(--peach)', padding: '3rem 1.25rem' }}>
+        <div style={{ maxWidth: 600, margin: '0 auto', textAlign: 'center' }}>
+          <p style={{ fontWeight: 700, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>Paso 2 · Mi grupo de WhatsApp gratuito</p>
+          <h2 style={{ ...serif, fontSize: 'clamp(2rem, 5.5vw, 2.8rem)', fontWeight: 600, lineHeight: 1.12, marginBottom: '0.8rem', textWrap: 'balance' }}>
+            No te quedes solo con la clase. Empieza acompañada.
+          </h2>
+          <p style={{ fontSize: '1.05rem', color: suave, marginBottom: '1.75rem' }}>
+            Después de mi cesárea nadie me explicó por dónde empezar. En este grupo, tú sí tienes a quién preguntar.
+          </p>
+
+          <p style={{ fontWeight: 700, textAlign: 'left', marginBottom: '0.9rem' }}>Dentro te comparto:</p>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.75rem', display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'left' }}>
+            {beneficios.map(({ t, d }) => (
+              <li key={t} style={{ display: 'flex', gap: '0.75rem' }}>
+                <Check size={20} strokeWidth={3} aria-hidden="true" style={{ color: 'var(--coral)', flexShrink: 0, marginTop: 3 }} />
+                <span><strong>{t}.</strong> <span style={{ color: suave }}>{d}</span></span>
+              </li>
             ))}
-          </div>
+          </ul>
+
+          <div ref={grupoRef}><BotonWhatsApp>Quiero entrar al grupo</BotonWhatsApp></div>
+          <p style={{ fontSize: '0.95rem', color: suave, marginTop: '0.9rem' }}>Es gratis y puedes salir cuando quieras.</p>
         </div>
       </section>
 
-      {/* ── PRECIO / URGENCIA ── */}
-      <section style={{ background: 'var(--black)', padding: '2.5rem 1.5rem', textAlign: 'center' }}>
-        <div style={{ maxWidth: 480, margin: '0 auto' }}>
-          <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)', marginBottom: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase', fontWeight: 600 }}>
-            Solo por haber asistido a la masterclass
-          </p>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
-            <span style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.4)', textDecoration: 'line-through' }}>147€</span>
-            <span style={{ fontFamily: 'var(--serif)', fontSize: '2.75rem', color: 'var(--coral)', fontWeight: 600, lineHeight: 1 }}>97€</span>
-          </div>
-          <button
-            className="btn-coral"
-            style={{ fontSize: '1.05rem', padding: '1.1rem 2.5rem', width: '100%' }}
-            onClick={goAccesoPrioritario}
-          >
-            Empezar Actívate ahora
-          </button>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><ShieldCheck size={13} /> Pago seguro</span>
-            <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><Zap size={13} /> Acceso inmediato</span>
-          </div>
+      {/* ── Mensaje de una alumna ── */}
+      <section style={{ padding: '3rem 1.25rem' }}>
+        <div style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
+          <h2 style={{ ...serif, fontSize: 'clamp(1.7rem, 4.5vw, 2.2rem)', fontWeight: 600, lineHeight: 1.2, marginBottom: '1.25rem', textWrap: 'balance' }}>
+            Ella tampoco se atrevía a empezar
+          </h2>
+          <blockquote style={{ margin: 0, background: 'white', borderRadius: 8, padding: '1.5rem', textAlign: 'left', boxShadow: '0 2px 14px rgba(0,0,0,0.07)' }}>
+            <p style={{ fontSize: '1.05rem', margin: 0 }}>
+              «No hacía nada por miedo a que fuera malo para la cesárea […]. De esta manera me he ido animando a tener más actividad y quitarme un poco el “miedo” que tenía».
+            </p>
+            <footer style={{ fontSize: '0.9rem', color: suave, marginTop: '0.75rem' }}>Una alumna de Actívate</footer>
+          </blockquote>
+          <p style={{ marginTop: '1.25rem', color: suave }}>Ya he acompañado a más de 3.000 madres. Me encantará acompañarte a ti.</p>
         </div>
       </section>
 
-      {/* ── EMAIL + CIERRE ── */}
-      <section className="section" style={{ background: 'var(--white)' }}>
+      {/* ── Actívate (secundario) ── */}
+      <section style={{ background: 'var(--beige)', padding: '2.75rem 1.25rem' }}>
         <div style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center' }}>
-
-          <div style={{ background: 'var(--peach)', borderRadius: 8, padding: '1.5rem', marginBottom: '2.5rem', display: 'flex', alignItems: 'flex-start', gap: '1rem', textAlign: 'left' }}>
-            <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--coral)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <Mail size={18} color="white" />
-            </div>
-            <div>
-              <p style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--black)', marginBottom: '0.25rem' }}>Revisa tu email</p>
-              <p style={{ fontSize: '0.875rem', color: 'rgba(26,26,26,0.7)', lineHeight: 1.6 }}>
-                Te hemos enviado el enlace de acceso por si prefieres ver la masterclass más tarde. Si no lo ves en los próximos minutos, revisa la carpeta de spam o escríbeme a <a href="mailto:info@esencialsusanaares.com" style={{ color: 'var(--coral)', fontWeight: 600 }}>info@esencialsusanaares.com</a>
-              </p>
-            </div>
-          </div>
-
-          <p className="t-serif-italic" style={{ fontSize: '1.2rem', color: 'rgba(26,26,26,0.7)', lineHeight: 1.65, marginBottom: '2rem' }}>
-            "Nos vemos dentro. Esto es solo el principio."
+          <h2 style={{ ...serif, fontSize: 'clamp(1.6rem, 4vw, 2rem)', fontWeight: 600, lineHeight: 1.2, marginBottom: '0.6rem' }}>¿Prefieres empezar ya?</h2>
+          <p style={{ color: suave, marginBottom: '1.25rem' }}>
+            Actívate es mi programa de 4 semanas: rutinas de 15 a 30 minutos, en casa y sin impacto.{' '}
+            {enOferta
+              ? <><strong style={{ color: 'var(--black)' }}>97 €</strong> en vez de 147 €, en un solo pago.</>
+              : <><strong style={{ color: 'var(--black)' }}>147 €</strong>, en un solo pago.</>}
           </p>
-
-          <button
-            className="btn-coral"
-            style={{ fontSize: '1rem', padding: '0.9rem 2rem' }}
-            onClick={goAccesoPrioritario}
-          >
-            Quiero mi acceso prioritario
-          </button>
+          <a href={enOferta ? PAGO_97 : PAGO_147} style={{ display: 'inline-block', padding: '0.9rem 1.75rem', border: '2px solid var(--black)', borderRadius: 4, color: 'var(--black)', fontWeight: 600, textDecoration: 'none' }}>
+            Empezar con Actívate
+          </a>
+          <p style={{ fontSize: '0.9rem', color: suave, marginTop: '1rem' }}>
+            Desde 2 meses después de una cesárea o 40 días después de un parto vaginal, con el visto bueno de tu médico o matrona.
+          </p>
         </div>
       </section>
+
+      <p style={{ textAlign: 'center', fontSize: '0.9rem', color: suave, padding: '2rem 1.25rem 2.5rem', margin: 0 }}>
+        ¿Algún problema para ver la clase? Escríbeme a{' '}
+        <a href="mailto:info@esencialsusanaares.com" style={{ color: 'var(--black)', fontWeight: 600 }}>info@esencialsusanaares.com</a>
+      </p>
+
+      {/* ── Barra fija: quien no baja también ve el grupo ── */}
+      {barraVisible && (
+        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 50, background: 'var(--white)', boxShadow: '0 -2px 16px rgba(0,0,0,0.12)', padding: '0.7rem 1rem', textAlign: 'center' }}>
+          <BotonWhatsApp style={{ fontSize: '1rem', padding: '0.9rem 1rem' }}>Entrar al grupo de WhatsApp</BotonWhatsApp>
+        </div>
+      )}
     </div>
   );
 }
