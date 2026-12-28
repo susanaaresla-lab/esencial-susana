@@ -245,6 +245,22 @@ export default function ListaEsperaAvanzaPage() {
         </div>
       </section>
 
+      {/* ── Testimonio de Estefanía ── */}
+      <section style={{ maxWidth: 900, margin: '0 auto', padding: '5rem 1.5rem 0', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+        <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '0.75rem', alignItems: 'center' }}>
+          <span style={eyebrow()}>Ella ya ha terminado Avanza</span>
+          <h2 style={h2()}>«¡Ha merecido muchísimo la pena!»</h2>
+        </div>
+        <div style={{ background: SAND, borderRadius: 22, overflow: 'hidden' }}>
+          <img src="/images/estefania-avanza-antes-despues.jpg" alt="Estefanía, antes y después de Avanza" width="1612" height="800" loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          <div style={{ padding: 'clamp(1.5rem, 4vw, 2.25rem)', display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '1.1rem', lineHeight: 1.6, color: '#333' }}>
+            <p style={{ margin: 0 }}>«Estoy súper contenta y orgullosa de haber llegado hasta el final. He notado muchísimos cambios físicos y también a nivel mental, que ha sido una parte genial del programa.</p>
+            <p style={{ margin: 0 }}>Más allá de los cambios físicos, me siento mucho más cómoda conmigo misma, feliz con mi evolución y muy orgullosa de todo lo conseguido.»</p>
+            <p style={{ margin: 0, fontWeight: 700, color: INK }}>Estefanía</p>
+          </div>
+        </div>
+      </section>
+
       {/* ── ¿Por qué apuntarte? ── */}
       <section style={{ maxWidth: 1000, margin: '0 auto', padding: '5rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
         <h2 style={h2({ textAlign: 'center' })}>¿Cómo conseguir tu plaza?</h2>
