@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Check } from 'lucide-react';
+import { useActivateCerrado } from '../cierreActivate';
 
 const VIDEO_ID = 'q0hSQVz4z8o';
 const WHATSAPP_URL = 'https://chat.whatsapp.com/F8TtukhhJS0BSlvAguplXS?mode=gi_t';
@@ -8,10 +9,8 @@ const WHATSAPP_URL = 'https://chat.whatsapp.com/F8TtukhhJS0BSlvAguplXS?mode=gi_t
 // Fechas reales del lanzamiento de enero de 2027. La página cambia sola cuando pasan.
 const FIN_CLASE_DUDAS = new Date('2027-01-07T21:30:00+01:00');
 const FIN_CLASE_DIRECTO = new Date('2027-01-14T21:30:00+01:00');
-const FIN_OFERTA = new Date('2027-01-16T23:00:00+01:00');
 
 const PAGO_97 = 'https://pay.hotmart.com/M106127773H?checkoutMode=10';
-const PAGO_147 = 'https://pay.hotmart.com/M106127773H?off=4aeiw6m5&checkoutMode=10&bid=1796544420589';
 
 function getDirecto() {
   const ahora = Date.now();
@@ -60,7 +59,7 @@ export default function GraciasMasterclassPage() {
   const grupoRef = useRef(null);
   const [barraVisible, setBarraVisible] = useState(true);
   const directo = getDirecto();
-  const enOferta = Date.now() < FIN_OFERTA;
+  const cerrado = useActivateCerrado();
 
   // La barra fija se esconde cuando ya se ve el botón del grupo (o lo que va después).
   useEffect(() => {
@@ -165,23 +164,21 @@ export default function GraciasMasterclassPage() {
       </section>
 
       {/* ── Actívate (secundario) ── */}
-      <section style={{ background: 'var(--beige)', padding: '2.75rem 1.25rem' }}>
+      {!cerrado && <section style={{ background: 'var(--beige)', padding: '2.75rem 1.25rem' }}>
         <div style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ ...serif, fontSize: 'clamp(1.6rem, 4vw, 2rem)', fontWeight: 600, lineHeight: 1.2, marginBottom: '0.6rem' }}>¿Prefieres empezar ya?</h2>
           <p style={{ color: suave, marginBottom: '1.25rem' }}>
             Actívate es mi programa de 4 semanas: rutinas de 15 a 30 minutos, en casa y sin impacto.{' '}
-            {enOferta
-              ? <><strong style={{ color: 'var(--black)' }}>97 €</strong> en vez de 147 €, en un solo pago.</>
-              : <><strong style={{ color: 'var(--black)' }}>147 €</strong>, en un solo pago.</>}
+            <strong style={{ color: 'var(--black)' }}>97 €</strong> en vez de 147 €, en un solo pago.
           </p>
-          <a href={enOferta ? PAGO_97 : PAGO_147} style={{ display: 'inline-block', padding: '0.9rem 1.75rem', border: '2px solid var(--black)', borderRadius: 4, color: 'var(--black)', fontWeight: 600, textDecoration: 'none' }}>
+          <a href={PAGO_97} style={{ display: 'inline-block', padding: '0.9rem 1.75rem', border: '2px solid var(--black)', borderRadius: 4, color: 'var(--black)', fontWeight: 600, textDecoration: 'none' }}>
             Empezar con Actívate
           </a>
           <p style={{ fontSize: '0.9rem', color: suave, marginTop: '1rem' }}>
             Desde 2 meses después de una cesárea o 40 días después de un parto vaginal, con el visto bueno de tu médico o matrona.
           </p>
         </div>
-      </section>
+      </section>}
 
       <p style={{ textAlign: 'center', fontSize: '0.9rem', color: suave, padding: '2rem 1.25rem 2.5rem', margin: 0 }}>
         ¿Algún problema para ver la clase? Escríbeme a{' '}

@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { X, Menu } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useActivateCerrado } from '../cierreActivate';
 
 export default function Header() {
+  const cerrado = useActivateCerrado();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -60,7 +62,7 @@ export default function Header() {
         <nav className="nav-desktop">
           <a href="/" onClick={goHome}>Inicio</a>
           <a href="/masterclass-recuperacion" onClick={goMasterclass} style={{ color: currentPage === '/masterclass-recuperacion' ? 'var(--coral)' : '' }}>Masterclass</a>
-          <a href="/programa-4-semanas" onClick={goOferta} style={{ color: currentPage === '/programa-4-semanas' ? 'var(--coral)' : '', fontWeight: 700 }}>Comienza con Actívate</a>
+          <a href="/programa-4-semanas" onClick={goOferta} style={{ color: currentPage === '/programa-4-semanas' ? 'var(--coral)' : '', fontWeight: 700 }}>{cerrado ? 'Actívate' : 'Comienza con Actívate'}</a>
           <a href="#quien-soy" onClick={(e) => scrollTo(e, 'quien-soy')}>Sobre mí</a>
         </nav>
 
@@ -74,7 +76,7 @@ export default function Header() {
         <div className="nav-mobile-menu">
           <a href="/" onClick={goHome}>Inicio</a>
           <a href="/masterclass-recuperacion" onClick={goMasterclass} style={{ color: currentPage === '/masterclass-recuperacion' ? 'var(--coral)' : '' }}>Masterclass</a>
-          <a href="/programa-4-semanas" onClick={goOferta} style={{ color: currentPage === '/programa-4-semanas' ? 'var(--coral)' : '', fontWeight: 700 }}>Comienza con Actívate</a>
+          <a href="/programa-4-semanas" onClick={goOferta} style={{ color: currentPage === '/programa-4-semanas' ? 'var(--coral)' : '', fontWeight: 700 }}>{cerrado ? 'Actívate' : 'Comienza con Actívate'}</a>
           <a href="#quien-soy" onClick={(e) => scrollTo(e, 'quien-soy')}>Sobre mí</a>
         </div>
       )}

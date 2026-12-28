@@ -1,6 +1,7 @@
 import { Clock, Users, Video, Target, Heart, Gift, Play, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { useActivateCerrado } from '../cierreActivate';
 
 const HERO_IMG     = '/images/susana-hero.JPG';
 const EXERCISE_IMG = '/images/susana-ejercicio.JPG';
@@ -21,6 +22,7 @@ const VIDEOS = [
 ];
 
 export default function HomePage({ onVideoClick }) {
+  const cerrado = useActivateCerrado();
   const navigate = useNavigate();
 
   return (
@@ -124,7 +126,7 @@ export default function HomePage({ onVideoClick }) {
           </div>
           <div className="text-center">
             <button className="btn-coral" onClick={() => navigate('/programa-4-semanas')}>
-              Ver el método completo — €147
+              {cerrado ? 'Quiero saber qué viene ahora' : 'Ver el método completo — €147'}
             </button>
           </div>
         </div>

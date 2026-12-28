@@ -3,6 +3,8 @@ import { BrowserRouter, Route, Routes, useLocation, Navigate } from 'react-route
 import Footer from './components/Footer';
 import Header from './components/Header';
 import VideoModal from './components/VideoModal';
+import { useActivateCerrado } from './cierreActivate';
+import ActivateCerradoPage from './pages/ActivateCerradoPage';
 import CookieBanner from './components/CookieBanner';
 import ConfirmacionPage from './pages/ConfirmacionPage';
 import HomePage from './pages/HomePage';
@@ -34,6 +36,7 @@ function ScrollToTop() {
 function AppContent() {
   const [selectedVideo, setSelectedVideo] = useState(null);
   const location = useLocation();
+  const cerrado = useActivateCerrado();
 
   useEffect(() => {
     document.body.style.overflow = selectedVideo ? 'hidden' : '';
@@ -54,20 +57,20 @@ function AppContent() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage onVideoClick={setSelectedVideo} />} />
-          <Route path="/programa-4-semanas" element={<ProgramaPage />} />
+          <Route path="/programa-4-semanas" element={cerrado ? <ActivateCerradoPage /> : <ProgramaPage />} />
           <Route path="/confirmacion" element={<ConfirmacionPage />} />
           <Route path="/lista-espera" element={<ListaEsperaPage />} />
           {/* Masterclass "Cesárea" retirada — redirige a la masterclass activa */}
           <Route path="/masterclass" element={<Navigate to="/masterclass-recuperacion" replace />} />
           <Route path="/masterclass-recuperacion" element={<MasterclassSeptiembrePage />} />
-          <Route path="/activate-masterclass" element={<ActivateMasterclassPage />} />
-          <Route path="/lista-espera-activate" element={<ListaEsperaActivatePage />} />
+          <Route path="/activate-masterclass" element={cerrado ? <ActivateCerradoPage /> : <ActivateMasterclassPage />} />
+          <Route path="/lista-espera-activate" element={cerrado ? <ActivateCerradoPage /> : <ListaEsperaActivatePage />} />
           <Route path="/acceso-prioritario" element={<Navigate to="/programa-4-semanas" replace />} />
-          <Route path="/venta-activate" element={<ActivateVentaPage />} />
+          <Route path="/venta-activate" element={cerrado ? <ActivateCerradoPage /> : <ActivateVentaPage />} />
           <Route path="/programa-avanza" element={<ListaEsperaAvanzaPage />} />
           <Route path="/gracias-masterclass" element={<GraciasMasterclassPage />} />
           <Route path="/gracias-lista-espera" element={<GraciasListaEsperaPage />} />
-          <Route path="/historia-mamen" element={<HistoriaMamenPage />} />
+          <Route path="/historia-mamen" element={cerrado ? <ActivateCerradoPage /> : <HistoriaMamenPage />} />
           <Route path="/clase-gratis" element={<ClaseActivatePage />} />
           <Route path="/gracias-lista-espera-activate" element={<GraciasListaEsperaActivatePage />} />
           <Route path="/gracias-avanza" element={<GraciasAvanzaPage />} />
