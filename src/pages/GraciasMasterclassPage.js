@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { useActivateCerrado } from '../cierreActivate';
 
 const VIDEO_ID = 'q0hSQVz4z8o';
-const WHATSAPP_URL = 'https://chat.whatsapp.com/F8TtukhhJS0BSlvAguplXS?mode=gi_t';
+const WHATSAPP_URL = 'https://chat.whatsapp.com/EJmcC0VvL3JKwdMrQPuEP5?mode=gi_t';
 
 // Fechas reales del lanzamiento de enero de 2027. La página cambia sola cuando pasan.
 const FIN_CLASE_DUDAS = new Date('2027-01-07T21:30:00+01:00');

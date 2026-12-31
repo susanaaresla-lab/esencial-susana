@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Countdown } from './ClaseActivatePage';
 
-const WHATSAPP_URL = 'https://chat.whatsapp.com/F8TtukhhJS0BSlvAguplXS?mode=gi_t';
+const WHATSAPP_URL = 'https://chat.whatsapp.com/EJmcC0VvL3JKwdMrQPuEP5?mode=gi_t';
 
 export default function GraciasListaEsperaActivatePage() {
   return (

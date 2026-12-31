@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 
-const WHATSAPP_URL = 'https://chat.whatsapp.com/F8TtukhhJS0BSlvAguplXS';
+const WHATSAPP_URL = 'https://chat.whatsapp.com/EJmcC0VvL3JKwdMrQPuEP5';
 
 export default function ActivateCerradoPage() {
   return (
