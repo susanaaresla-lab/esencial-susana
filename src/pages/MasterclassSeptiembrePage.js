@@ -128,7 +128,7 @@ export default function MasterclassSeptiembrePage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.95rem', color: 'rgba(26,26,26,0.8)', lineHeight: 1.75 }}>
                 <p>Soy mamá de tres hijos. Pasé por la cesárea, el postparto y ese momento en el que te miras al espejo y no te reconoces.</p>
                 <p>No soy una entrenadora más. Soy una madre real que vivió exactamente lo que tú estás viviendo — y que después se formó como <strong style={{ color: 'var(--black)' }}>especialista en recuperación postparto (cesárea, parto vaginal o histerectomía)</strong> e instructora de pilates terapéutico.</p>
-                <p>He acompañado a más de <strong style={{ color: 'var(--coral)' }}>3.000 mamás</strong> a construir la base que su cuerpo necesitaba para recuperarse de verdad, tuvieran cesárea, parto vaginal o histerectomía. En esta masterclass comparto contigo lo más importante que he aprendido.</p>
+                <p>He acompañado a más de <strong style={{ color: 'var(--coral)' }}>3.000 madres</strong> a construir la base que su cuerpo necesitaba para recuperarse de verdad, tuvieran cesárea, parto vaginal o histerectomía. En esta masterclass comparto contigo lo más importante que he aprendido.</p>
               </div>
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function MasterclassSeptiembrePage() {
                 ¿Por qué algunas madres se recuperan y otras no?
               </h2>
               <p style={{ fontSize: '1rem', color: 'rgba(26,26,26,0.8)', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                Después de acompañar a más de <strong>3.000 mamás</strong> en su recuperación después de ser madre, descubrí algo que nadie habla: <strong style={{ color: 'var(--coral)' }}>no estás estancada porque tu cuerpo no pueda. Estás estancada porque nadie te enseñó a construir la base.</strong>
+                Después de acompañar a más de <strong>3.000 madres</strong> en su recuperación después de ser madre, descubrí algo que nadie habla: <strong style={{ color: 'var(--coral)' }}>no estás estancada porque tu cuerpo no pueda. Estás estancada porque nadie te enseñó a construir la base.</strong>
               </p>
               <p style={{ fontSize: '1rem', color: 'rgba(26,26,26,0.8)', lineHeight: 1.8 }}>
                 En esta masterclass te voy a revelar los errores invisibles que están frenando tu recuperación — y el método exacto para empezar de la forma correcta.

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const CLASS_DATE = new Date('2027-01-14T21:00:00+01:00');
-// Mismo formulario que la lista de espera de Actívate (decisión de Susana).
+// Mismo formulario que la antigua lista de espera de Actívate (decisión de Susana).
 const EO_FORM_ID = 'bbfaed1a-513e-11f1-bf07-67defba4d3c4';
 
 const serif = { fontFamily: 'var(--serif)' };
@@ -103,7 +103,7 @@ export default function ClaseActivatePage() {
           <div id="registro" style={{ flex: '1 1 340px', minWidth: 0, background: 'white', borderRadius: 8, padding: '2rem 1.75rem', boxShadow: '0 4px 32px rgba(0,0,0,0.1)', borderTop: '4px solid var(--coral)', scrollMarginTop: 100 }}>
             <p style={{ ...eyebrow, color: 'var(--coral)', marginBottom: '1rem' }}>Reserva tu plaza gratis</p>
             <EOForm />
-            <p style={{ fontSize: '0.8rem', color: 'rgba(26,26,26,0.6)', marginTop: '1rem' }}>Al apuntarte, también entras en la lista de espera de Actívate.</p>
+            <p style={{ fontSize: '0.8rem', color: 'rgba(26,26,26,0.6)', marginTop: '1rem' }}>También te enviaré contenido útil y avisos de mis programas.</p>
           </div>
         </div>
       </section>
@@ -151,7 +151,7 @@ export default function ClaseActivatePage() {
               <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2rem, 4vw, 2.6rem)', lineHeight: 1.15 }}>Soy madre de tres.</h2>
               <p style={{ color: 'rgba(26,26,26,0.78)' }}>Dos partos vaginales y una cesárea. Viví la recuperación en mi propio cuerpo, y sé que no se parece a lo que te cuentan.</p>
               <p style={{ color: 'rgba(26,26,26,0.78)' }}>Después de ayudar a más de 3.000 madres a recuperarse, lo tengo claro: no estás estancada porque tu cuerpo no pueda. Estás estancada porque nadie te enseñó a construir la base.</p>
-              <p style={{ color: 'rgba(26,26,26,0.78)' }}>Por eso creé Actívate. Para reconstruir esa base, por fuera y por dentro: respiración, suelo pélvico, core y movimiento progresivo. Y también volver a confiar en ti, priorizarte y sentirte capaz.</p>
+              <p style={{ color: 'rgba(26,26,26,0.78)' }}>Esa base se reconstruye por fuera y por dentro: respiración, suelo pélvico, core y movimiento progresivo. Y también toca volver a confiar en ti, priorizarte y sentirte capaz.</p>
               <p style={{ ...serif, fontSize: '1.7rem', lineHeight: 1.3 }}>No se trata de volver a ser la mujer de antes. Se trata de construir una versión más fuerte, más consciente y más conectada con tu cuerpo.</p>
             </div>
           </div>
@@ -163,11 +163,11 @@ export default function ClaseActivatePage() {
         <div className="container" style={{ paddingTop: '5rem', paddingBottom: '5rem', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
           <div>
             <p style={{ ...serif, fontWeight: 600, fontSize: 'clamp(3.5rem, 9vw, 5rem)', lineHeight: 1, color: 'var(--coral)' }}>+3.000</p>
-            <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2rem, 4vw, 2.6rem)', lineHeight: 1.15 }}>mamás que se han recuperado conmigo.</h2>
+            <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(2rem, 4vw, 2.6rem)', lineHeight: 1.15 }}>madres que se han recuperado conmigo.</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', alignItems: 'start' }}>
             {testimonios.map((src) => (
-              <img key={src} src={src} alt="Testimonio de una alumna de Actívate" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6 }} />
+              <img key={src} src={src} alt="Testimonio de una alumna de Susana" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6 }} />
             ))}
           </div>
         </div>

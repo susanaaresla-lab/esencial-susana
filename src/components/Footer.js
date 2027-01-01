@@ -10,7 +10,7 @@ export default function Footer() {
             <div style={{ fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '0.6rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(26,26,26,0.6)', marginTop: 4 }}>Susana Ares</div>
           </div>
           <nav className="footer-links">
-            <a href="#programa">Programa</a>
+            <a href="/programa-avanza">Avanza</a>
             <a href="#ejercicios">Ejercicios</a>
             <a href="#quien-soy">Quién soy</a>
             <a href="mailto:info@esencialsusanaares.com">Contacto</a>

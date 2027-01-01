@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Check } from 'lucide-react';
-import { useActivateCerrado } from '../cierreActivate';
 
 const VIDEO_ID = 'q0hSQVz4z8o';
 const WHATSAPP_URL = 'https://chat.whatsapp.com/EJmcC0VvL3JKwdMrQPuEP5?mode=gi_t';
@@ -9,8 +8,6 @@ const WHATSAPP_URL = 'https://chat.whatsapp.com/EJmcC0VvL3JKwdMrQPuEP5?mode=gi_t
 // Fechas reales del lanzamiento de enero de 2027. La página cambia sola cuando pasan.
 const FIN_CLASE_DUDAS = new Date('2027-01-07T21:30:00+01:00');
 const FIN_CLASE_DIRECTO = new Date('2027-01-14T21:30:00+01:00');
-
-const PAGO_97 = 'https://pay.hotmart.com/M106127773H?checkoutMode=10';
 
 function getDirecto() {
   const ahora = Date.now();
@@ -59,7 +56,6 @@ export default function GraciasMasterclassPage() {
   const grupoRef = useRef(null);
   const [barraVisible, setBarraVisible] = useState(true);
   const directo = getDirecto();
-  const cerrado = useActivateCerrado();
 
   // La barra fija se esconde cuando ya se ve el botón del grupo (o lo que va después).
   useEffect(() => {
@@ -157,28 +153,24 @@ export default function GraciasMasterclassPage() {
             <p style={{ fontSize: '1.05rem', margin: 0 }}>
               «No hacía nada por miedo a que fuera malo para la cesárea […]. De esta manera me he ido animando a tener más actividad y quitarme un poco el “miedo” que tenía».
             </p>
-            <footer style={{ fontSize: '0.9rem', color: suave, marginTop: '0.75rem' }}>Una alumna de Actívate</footer>
+            <footer style={{ fontSize: '0.9rem', color: suave, marginTop: '0.75rem' }}>Una alumna</footer>
           </blockquote>
           <p style={{ marginTop: '1.25rem', color: suave }}>Ya he acompañado a más de 3.000 madres. Me encantará acompañarte a ti.</p>
         </div>
       </section>
 
-      {/* ── Actívate (secundario) ── */}
-      {!cerrado && <section style={{ background: 'var(--beige)', padding: '2.75rem 1.25rem' }}>
+      {/* ── Avanza (secundario) ── */}
+      <section style={{ background: 'var(--beige)', padding: '2.75rem 1.25rem' }}>
         <div style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center' }}>
-          <h2 style={{ ...serif, fontSize: 'clamp(1.6rem, 4vw, 2rem)', fontWeight: 600, lineHeight: 1.2, marginBottom: '0.6rem' }}>¿Prefieres empezar ya?</h2>
+          <h2 style={{ ...serif, fontSize: 'clamp(1.6rem, 4vw, 2rem)', fontWeight: 600, lineHeight: 1.2, marginBottom: '0.6rem' }}>¿Quieres que te acompañe yo?</h2>
           <p style={{ color: suave, marginBottom: '1.25rem' }}>
-            Actívate es mi programa de 4 semanas: rutinas de 15 a 30 minutos, en casa y sin impacto.{' '}
-            <strong style={{ color: 'var(--black)' }}>97 €</strong> en vez de 147 €, en un solo pago.
+            En Avanza trabajamos juntas 3 meses, 1 a 1, con ejercicios personalizados para ti.
           </p>
-          <a href={PAGO_97} style={{ display: 'inline-block', padding: '0.9rem 1.75rem', border: '2px solid var(--black)', borderRadius: 4, color: 'var(--black)', fontWeight: 600, textDecoration: 'none' }}>
-            Empezar con Actívate
+          <a href="/programa-avanza" style={{ display: 'inline-block', padding: '0.9rem 1.75rem', border: '2px solid var(--black)', borderRadius: 4, color: 'var(--black)', fontWeight: 600, textDecoration: 'none' }}>
+            Quiero saber más de Avanza
           </a>
-          <p style={{ fontSize: '0.9rem', color: suave, marginTop: '1rem' }}>
-            Desde 2 meses después de una cesárea o 40 días después de un parto vaginal, con el visto bueno de tu médico o matrona.
-          </p>
         </div>
-      </section>}
+      </section>
 
       <p style={{ textAlign: 'center', fontSize: '0.9rem', color: suave, padding: '2rem 1.25rem 2.5rem', margin: 0 }}>
         ¿Algún problema para ver la clase? Escríbeme a{' '}

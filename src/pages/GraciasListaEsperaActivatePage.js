@@ -28,7 +28,7 @@ export default function GraciasListaEsperaActivatePage() {
             Hora España · 14:00 h México · 15:00 h Colombia · 17:00 h Argentina
           </p>
           <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.8)' }}>
-            Ya tienes tu plaza en la <strong style={{ color: 'white' }}>clase gratuita en directo</strong> y estás en la <strong style={{ color: 'white' }}>lista de espera de Actívate</strong>, que abro ese mismo día.
+            Ya tienes tu plaza en la <strong style={{ color: 'white' }}>clase gratuita en directo</strong>.
           </p>
           <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.8)' }}>
             <strong style={{ color: 'white' }}>Último paso:</strong> entra al grupo de WhatsApp. Ahí te mando el enlace de la clase y te aviso de todo primero.

@@ -1,7 +1,6 @@
-import { Clock, Users, Video, Target, Heart, Gift, Play, Check } from 'lucide-react';
+import { Users, Video, Target, Heart, Play, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { useActivateCerrado } from '../cierreActivate';
 
 const HERO_IMG     = '/images/susana-hero.JPG';
 const EXERCISE_IMG = '/images/susana-ejercicio.JPG';
@@ -22,23 +21,22 @@ const VIDEOS = [
 ];
 
 export default function HomePage({ onVideoClick }) {
-  const cerrado = useActivateCerrado();
   const navigate = useNavigate();
 
   return (
     <>
       <Helmet>
         <title>Esencial Susana Ares | Recuperación postcesárea y postparto desde casa</title>
-        <meta name="description" content="Método Esencial Madre: Actívate. Las primeras rutinas adaptadas a tu cuerpo de madre para recuperarte después de la cesárea o el parto. Desde casa, sin experiencia previa. +3.000 mamás." />
+        <meta name="description" content="Avanza: 3 meses de acompañamiento 1 a 1 con Susana Ares y ejercicios personalizados para recuperarte después de la cesárea o el parto." />
         <meta name="keywords" content="recuperación postcesárea, ejercicios después cesárea, recuperación postparto, rutinas madres sin experiencia, método esencial madre" />
         <link rel="canonical" href="https://esencialsusanaares.com/" />
         <meta property="og:title" content="Esencial Susana Ares | Recuperación postcesárea y postparto desde casa" />
-        <meta property="og:description" content="Método Esencial Madre: Actívate. Las primeras rutinas adaptadas a tu cuerpo de madre para recuperarte después de la cesárea o el parto." />
+        <meta property="og:description" content="Avanza: 3 meses de acompañamiento 1 a 1 con Susana Ares y ejercicios personalizados para recuperarte después de la cesárea o el parto." />
         <meta property="og:url" content="https://esencialsusanaares.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Esencial Susana Ares | Recuperación postcesárea y postparto desde casa" />
-        <meta name="twitter:description" content="Método Esencial Madre: Actívate. Las primeras rutinas adaptadas a tu cuerpo de madre para recuperarte después de la cesárea o el parto." />
+        <meta name="twitter:description" content="Avanza: 3 meses de acompañamiento 1 a 1 con Susana Ares y ejercicios personalizados para recuperarte después de la cesárea o el parto." />
       </Helmet>
 
       {/* ── HERO ── */}
@@ -52,21 +50,21 @@ export default function HomePage({ onVideoClick }) {
           <div style={{ maxWidth: 480 }}>
             <div style={{ fontFamily: 'var(--serif)', fontSize: '1.5rem', letterSpacing: '0.2em', color: 'var(--black)', lineHeight: 1, marginBottom: 4 }}>ESENCIAL</div>
             <div style={{ fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '0.7rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--coral)', marginBottom: '2rem' }}>Susana Ares</div>
-            <div className="t-label text-muted" style={{ marginBottom: '0.75rem' }}>Método Esencial Madre · Actívate</div>
+            <div className="t-label text-muted" style={{ marginBottom: '0.75rem' }}>Avanza · 3 meses, 1 a 1 conmigo</div>
             <h1 className="t-serif" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', fontWeight: 400, lineHeight: 1.1, marginBottom: '1.25rem', color: 'var(--black)' }}>
               Recupera tu cuerpo después de la cesárea, y tu confianza
             </h1>
             <p style={{ fontSize: '1.05rem', color: 'rgba(26,26,26,0.78)', lineHeight: 1.65, marginBottom: '1.75rem' }}>
-              Las primeras rutinas adaptadas a tu cuerpo de madre para volver a reconocerte, sentirte fuerte y empezar desde donde estás. Aunque nunca hayas hecho ejercicio antes.
+              Te acompaño 1 a 1, con ejercicios personalizados para volver a reconocerte y sentirte fuerte, empezando desde donde estás. Aunque nunca hayas hecho ejercicio antes.
             </p>
             <div className="flex flex-wrap gap-3" style={{ marginBottom: '2rem' }}>
-              <span className="pill"><Video />4 vídeos por semana</span>
-              <span className="pill"><Users />+3.000 mamás</span>
+              <span className="pill"><Target />Ejercicios para ti</span>
+              <span className="pill"><Users />+3.000 madres</span>
             </div>
-            <button className="btn-coral" onClick={() => navigate('/programa-4-semanas')}>
+            <button className="btn-coral" onClick={() => navigate('/programa-avanza')}>
               Quiero empezar mi recuperación
             </button>
-            <p className="text-sm text-muted" style={{ marginTop: '1rem' }}>Especialmente diseñado para cesárea — y también para parto vaginal</p>
+            <p className="text-sm text-muted" style={{ marginTop: '1rem' }}>Tras una cesárea y también tras un parto vaginal</p>
           </div>
         </div>
       </section>
@@ -103,30 +101,28 @@ export default function HomePage({ onVideoClick }) {
       <section id="programa" className="section" style={{ background: 'var(--beige)' }}>
         <div className="container-mid">
           <div className="text-center" style={{ marginBottom: '2.5rem' }}>
-            <div className="t-label" style={{ color: 'var(--coral)', marginBottom: '0.5rem' }}>El Método</div>
-            <h2 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', color: 'var(--black)', marginBottom: '1rem' }}>Método Esencial Madre: Actívate</h2>
+            <div className="t-label" style={{ color: 'var(--coral)', marginBottom: '0.5rem' }}>El programa</div>
+            <h2 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', color: 'var(--black)', marginBottom: '1rem' }}>Avanza</h2>
             <p style={{ fontSize: '1.05rem', color: 'rgba(26,26,26,0.78)', maxWidth: 560, margin: '0 auto 0.5rem' }}>
-              4 semanas de vídeos on-demand. Cada semana 4 vídeos: 3 rutinas de ejercicio sin impacto + 1 vídeo para trabajar tu mente y construir tu mejor versión.
+              3 meses de acompañamiento 1 a 1, con un programa hecho para ti. Trabajamos tu cuerpo y también tu mente.
             </p>
             <p style={{ fontSize: '0.9rem', color: 'rgba(26,26,26,0.5)', maxWidth: 480, margin: '0 auto' }}>
-              Especialmente diseñado para cesárea, también para parto vaginal, perfecto si nunca has hecho ejercicio antes.
+              Después de una cesárea o de un parto vaginal, aunque nunca hayas hecho ejercicio antes.
             </p>
           </div>
           <div className="grid-2" style={{ marginBottom: '2.5rem' }}>
             {[
-              { Icon: Video,  text: '3 rutinas de ejercicio por semana' },
-              { Icon: Target, text: '1 vídeo semanal para tu mente y mejor versión' },
-              { Icon: Heart,  text: 'Abdomen y suelo pélvico adaptados' },
-              { Icon: Check,  text: 'Sin impacto · Sin equipamiento · Desde casa' },
-              { Icon: Clock,  text: 'Desde 40 días (parto) o 2 meses (cesárea)' },
-              { Icon: Gift,   text: 'Módulo de fortaleza mental incluido' }
+              { Icon: Users,  text: 'Acompañamiento 1 a 1 conmigo' },
+              { Icon: Target, text: 'Ejercicios personalizados para ti' },
+              { Icon: Video,  text: 'Rutinas grabadas para entrenar desde casa' },
+              { Icon: Heart,  text: 'Seguimiento cercano durante los 3 meses' }
             ].map(({ Icon, text }, i) => (
               <div key={i} className="feature-item"><Icon size={18} />{text}</div>
             ))}
           </div>
           <div className="text-center">
-            <button className="btn-coral" onClick={() => navigate('/programa-4-semanas')}>
-              {cerrado ? 'Quiero saber qué viene ahora' : 'Ver el método completo — €147'}
+            <button className="btn-coral" onClick={() => navigate('/programa-avanza')}>
+              Quiero saber más de Avanza
             </button>
           </div>
         </div>
@@ -137,7 +133,7 @@ export default function HomePage({ onVideoClick }) {
         <div className="container">
           <div className="text-center" style={{ marginBottom: '3rem' }}>
             <div className="t-label text-muted" style={{ marginBottom: '0.75rem' }}>Empieza gratis</div>
-            <h2 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', color: 'var(--black)', marginBottom: '1rem' }}>Prueba el método antes de comprar</h2>
+            <h2 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', color: 'var(--black)', marginBottom: '1rem' }}>Prueba cómo trabajo</h2>
             <p style={{ fontSize: '1.05rem', color: 'rgba(26,26,26,0.7)', maxWidth: 500, margin: '0 auto' }}>
               Estas rutinas gratuitas son una muestra de cómo trabajo. Adaptadas a cesárea y parto vaginal, para todos los niveles.
             </p>
@@ -148,7 +144,7 @@ export default function HomePage({ onVideoClick }) {
             </div>
             <div style={{ flex: 1, minWidth: 280 }}>
               <p style={{ fontSize: '0.95rem', color: 'rgba(26,26,26,0.8)', lineHeight: 1.65, marginBottom: '1.5rem' }}>
-                Antes de dar el paso al método completo, te invito a probar estas rutinas gratuitas. Así podrás ver cómo trabajo y si conectas con mi forma de enseñar.
+                Antes de dar el paso, te invito a probar estas rutinas gratuitas. Así podrás ver cómo trabajo y si conectas con mi forma de enseñar.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
                 {VIDEOS.map((v) => (
@@ -163,7 +159,7 @@ export default function HomePage({ onVideoClick }) {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-muted">¿Te han gustado? El método completo tiene muchas más rutinas adaptadas a tu situación.</p>
+              <p className="text-sm text-muted">¿Te han gustado? En Avanza los ejercicios son personalizados para ti.</p>
             </div>
           </div>
         </div>
@@ -173,7 +169,7 @@ export default function HomePage({ onVideoClick }) {
       <section id="testimonios" className="section" style={{ background: 'var(--peach)' }}>
         <div className="container">
           <div className="text-center" style={{ marginBottom: '3rem' }}>
-            <div className="t-label text-muted" style={{ marginBottom: '0.75rem' }}>+3.000 mamás ya se han recuperado</div>
+            <div className="t-label text-muted" style={{ marginBottom: '0.75rem' }}>+3.000 madres ya se han recuperado</div>
             <h2 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', color: 'var(--black)' }}>Ellas ya lo han conseguido</h2>
           </div>
           <div className="grid-2">
@@ -218,10 +214,10 @@ export default function HomePage({ onVideoClick }) {
               <div className="t-label text-muted" style={{ marginBottom: '0.5rem' }}>Sobre mí</div>
               <h2 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', color: 'var(--black)', marginBottom: '1.25rem' }}>Soy Susana Ares</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.925rem', color: 'rgba(26,26,26,0.8)', lineHeight: 1.7 }}>
-                <p>Mamá de tres hijos. Pasé por la cesárea, el postparto y ese momento en el que te miras al espejo y no te reconoces. Sé exactamente cómo se siente porque yo también lo viví.</p>
+                <p>Madre de tres hijos. Pasé por la cesárea, el postparto y ese momento en el que te miras al espejo y no te reconoces. Sé exactamente cómo se siente porque yo también lo viví.</p>
                 <p>No soy solo una instructora. Soy una madre real que se transformó, que se formó como <strong style={{ color: 'var(--black)' }}>instructora de pilates terapéutico</strong> y que ha trabajado profundamente la fortaleza mental — no para darte teoría, sino para acompañarte desde dentro.</p>
                 <p>Mi forma de trabajar no es la de un gimnasio ni la de una psicóloga. Es algo diferente: un acompañamiento cálido, real, adaptado a ti, donde el objetivo no es que seas la de antes sino que descubras que ahora eres más.</p>
-                <p>He acompañado a más de <strong style={{ color: 'var(--coral)' }}>3.000 mamás</strong> a recuperarse — muchas de ellas sin experiencia previa en ejercicio y tras una cesárea.</p>
+                <p>He acompañado a más de <strong style={{ color: 'var(--coral)' }}>3.000 madres</strong> a recuperarse — muchas de ellas sin experiencia previa en ejercicio y tras una cesárea.</p>
               </div>
             </div>
           </div>
@@ -233,7 +229,7 @@ export default function HomePage({ onVideoClick }) {
         <div className="container-narrow">
           <h2>¿Lista para empezar tu recuperación?</h2>
           <p>Empieza desde donde estás — con cesárea, parto vaginal, o aunque nunca hayas hecho ejercicio antes.</p>
-          <button className="btn-white" onClick={() => navigate('/programa-4-semanas')}>
+          <button className="btn-white" onClick={() => navigate('/programa-avanza')}>
             Quiero empezar ahora
           </button>
         </div>
