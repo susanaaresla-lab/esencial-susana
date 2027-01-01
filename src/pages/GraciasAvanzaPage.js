@@ -9,7 +9,7 @@ export default function GraciasAvanzaPage() {
     <div style={{ minHeight: '100vh', background: 'var(--white)', fontFamily: 'var(--sans)', display: 'flex', flexDirection: 'column' }}>
 
       <Helmet>
-        <title>¡Ya tengo tu mensaje! | Método Esencial Madre: Avanza</title>
+        <title>¡Ya tengo tu mensaje! | Avanza</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -28,12 +28,12 @@ export default function GraciasAvanzaPage() {
             <Check size={32} style={{ color: 'var(--coral)' }} />
           </div>
 
-          <div className="t-label" style={{ color: 'var(--coral)', marginBottom: '0.75rem' }}>Método Esencial Madre · Avanza</div>
+          <div className="t-label" style={{ color: 'var(--coral)', marginBottom: '0.75rem' }}>Avanza · 3 meses, 1 a 1</div>
           <h1 className="t-serif" style={{ fontSize: 'clamp(1.75rem, 5vw, 2.75rem)', color: 'var(--black)', fontWeight: 400, lineHeight: 1.2, marginBottom: '1.25rem' }}>
             ¡Ya tengo tu mensaje!
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'rgba(26,26,26,0.75)', lineHeight: 1.75, marginBottom: '2.5rem' }}>
-            La edición de enero de Avanza empieza el 11 de enero. En 24–48 horas te escribo para decirte si todavía hay plazas y cómo reservar la tuya.
+            En 24–48 horas te escribo para que me cuentes cómo estás y explicarte cómo sería Avanza para ti.
           </p>
 
           {/* Confirmar email */}
@@ -56,7 +56,7 @@ export default function GraciasAvanzaPage() {
           </div>
 
           <p className="t-serif-italic" style={{ fontSize: '1.2rem', color: 'rgba(26,26,26,0.7)', lineHeight: 1.65, marginBottom: '2.5rem' }}>
-            "Tu transformación no ha terminado. Acaba de empezar."
+            "Empieza desde donde estás."
           </p>
 
           <button
