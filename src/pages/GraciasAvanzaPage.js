@@ -2,6 +2,8 @@ import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Check, Mail } from 'lucide-react';
 
+const WHATSAPP_URL = 'https://chat.whatsapp.com/EJmcC0VvL3JKwdMrQPuEP5?mode=gi_t';
+
 export default function GraciasAvanzaPage() {
   const navigate = useNavigate();
 
@@ -36,6 +38,17 @@ export default function GraciasAvanzaPage() {
             En 24–48 horas te escribo para que me cuentes cómo estás y explicarte cómo sería Avanza para ti.
           </p>
 
+          {/* Grupo de WhatsApp */}
+          <div style={{ marginBottom: '2.5rem' }}>
+            <p style={{ fontSize: '1.05rem', color: 'var(--black)', lineHeight: 1.65, marginBottom: '1.25rem' }}>
+              <strong>Mientras tanto, únete a mi grupo de WhatsApp.</strong> Comparto consejos y aviso de mis clases gratuitas en directo.
+            </p>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-coral" style={{ fontSize: '1.05rem', fontWeight: 700, padding: '1.1rem 1.5rem', width: '100%', maxWidth: 460, textAlign: 'center' }}>
+              Entrar al grupo de WhatsApp
+            </a>
+            <p style={{ fontSize: '0.9rem', color: 'rgba(26,26,26,0.7)', marginTop: '0.8rem' }}>Es gratis y puedes salir cuando quieras.</p>
+          </div>
+
           {/* Confirmar email */}
           <div style={{ background: 'var(--peach)', borderRadius: 8, padding: '1.5rem 2rem', marginBottom: '2rem', textAlign: 'left' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
@@ -60,8 +73,7 @@ export default function GraciasAvanzaPage() {
           </p>
 
           <button
-            className="btn-coral"
-            style={{ fontSize: '1rem', padding: '0.9rem 2rem' }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--sans)', fontSize: '1rem', color: 'var(--black)', textDecoration: 'underline', padding: '0.75rem 1rem' }}
             onClick={() => { navigate('/'); window.scrollTo(0, 0); }}
           >
             Volver al inicio
